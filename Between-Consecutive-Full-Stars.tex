@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Between consecutive full stars}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \setlength{\parskip}{2pt plus 1pt}
 \raggedbottom
@@ -31,7 +31,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -945,9 +945,15 @@ $T(x_*)/2$. This attains the phase-zero value.
 
 For completeness, to make the small edits in the first form,
 deletions can be chosen lexicographically in the face. For additions
-reverse a prescribed one to zero and fix a free one, obtaining a
-disjoint face with free counts $(R,B-1)$ and size comparable to $N$.
-Use a lexicographic segment there. In either construction the edited
+when a one is prescribed, change it to zero and prescribe a formerly
+free position to be one. The new face has free counts $(R,B-1)$
+and size $NB/(R+B)$. If only zeros are prescribed, change one
+of them to one and prescribe a formerly free position to be zero.
+This gives counts $(R-1,B)$ and size $NR/(R+B)$. In both cases
+the changed prescription ensures disjointness and the new face has
+size $(1/2+o(1))N$, enough for a lexicographic segment of the
+required size. With no prescription no addition is feasible.
+In either construction the edited
 set, of size $s=o(m)$ when nonempty, has average degree at least
 $RB-O(b(1+\log(m/s)))$ by \cite{slice}, taking the smaller count
 first. Counting internal edges of the deleted set as savings, or
@@ -1052,9 +1058,8 @@ lemma including the constant $5$.
 \subsection{Exact nesting}
 Let $s=|m-N|$ in the window of Theorem~\ref{sharp}. Use the
 small-edit construction of Corollary~\ref{transition} in the given
-face. It works unchanged for the present counts. For additions when
-only a zero is prescribed, reverse the letters in that construction.
-If no bit is prescribed, additions are infeasible. For $s>0$ this gives
+face. Both choices of reversed bit there work under the same
+conditions on the present counts. For $s>0$ this gives
 \[
  RB-d(\F)\le O\big(b(s/m)(1+\log(m/s))\big)
 \]
@@ -1496,13 +1501,13 @@ $t-s=o(W)$ and $f$ is bounded.
 \end{proof}
 
 \section{Checks and scope}
-The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/changeover.py}{\texttt{changeover.py}} checks \eqref{cyclic} at
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/changeover.py}{\texttt{changeover.py}} checks \eqref{cyclic} at
 $1952$ choices of family and size by summing $30\,278$ cyclic
 intervals. It directly compares the two placements in
 Corollary~\ref{switch} at $69$ sizes, including three integral
 midpoints.
 
-The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/deletion_window.py}{\texttt{deletion\_window.py}} checks the final comparison
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/deletion_window.py}{\texttt{deletion\_window.py}} checks the final comparison
 of Section~\ref{deletions} at eight parameter choices with
 $b=4a^2$, $50\le a\le200$, $g\in\{0,a\}$, $d=3a/50$ and $k=b/2$.
 It rounds $Y_J(t)$ up using a bracket checked with integer
@@ -1510,7 +1515,7 @@ binomial coefficients. All eight lower bounds for the advantage
 are positive. These tests concern the arithmetic only. They give
 no finite cutoff for the asymptotic nesting theorem.
 
-The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_stars.py}{\texttt{between\_stars.py}} enumerates all $12\,392$ nonempty
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/between_stars.py}{\texttt{between\_stars.py}} enumerates all $12\,392$ nonempty
 shifted families for $4\le n\le8$ and $2\le r\le n/2$.
 It tests the revelation inequalities with $556\,975$ nonempty children
 and counts $121\,726$ possible prefix cuts. The tests of entropy use
@@ -1521,7 +1526,7 @@ The binomial transport product and degree identity hold in $5\,983$
 small cases. These are diagnostics. The numerical interval for the
 threshold uses rational arithmetic as specified above.
 
-The independent script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_audit.py}{\texttt{between\_audit.py}} checks
+The independent script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/between_audit.py}{\texttt{between\_audit.py}} checks
 \eqref{lefttent} at $528\,896$ dyadic choices of endpoint, scale
 and displacement, counting all the ones in the selected prefix.
 It also tests the permutation argument in Lemma~\ref{trim}
@@ -1531,8 +1536,8 @@ are checked after clearing denominators by summing $348\,864$
 permutation terms. Each selected intersection satisfies the ratio
 inequality, and the final total loss is checked directly.
 
-Lean 4.34.1 checks eleven declarations in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/BetweenStars.lean}{\texttt{BetweenStars.lean}}
-and nine in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/FaceSelection.lean}{\texttt{FaceSelection.lean}}. These include a dyadic
+Lean 4.34.1 checks eleven declarations in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/BetweenStars.lean}{\texttt{BetweenStars.lean}}
+and nine in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/FaceSelection.lean}{\texttt{FaceSelection.lean}}. These include a dyadic
 version of the strengthened triangle inequality, a bound on the
 height of the tents, the $48$ integer sign comparisons and the
 endpoint inequalities. For the integer calculation each of the
@@ -1551,10 +1556,10 @@ selection rule within the critical window, and exact classification
 between the sizes covered by the nesting theorem remain open here.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/Between-Consecutive-Full-Stars.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/Between-Consecutive-Full-Stars.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -1568,14 +1573,14 @@ over a slice of the Boolean hypercube},
 structure of subsets of the discrete cube with small edge boundary},
 \href{https://arxiv.org/abs/1612.06680}{arXiv:1612.06680}.
 \bibitem{bin} R. Gounder and S. Schmidt, \emph{A sharp binomial bound
-for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-binomial-bound/releases/tag/v1.0.0}{preprint v1.0.0}.
+for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-binomial-bound/releases/tag/v1.0.0}{preprint v1.1.0}.
 \bibitem{slice} R. Gounder and S. Schmidt, \emph{Sharp boundary estimates
-on the slice}, \href{https://github.com/Kohze/sharp-boundaries-johnson-graphs/releases/tag/v1.0.0}{preprint v1.0.0}.
+on the slice}, \href{https://github.com/Kohze/sharp-boundaries-johnson-graphs/releases/tag/v1.0.0}{preprint v1.1.0}.
 \bibitem{all} R. Gounder and S. Schmidt, \emph{The Kleitman--West problem
-at all ranks and sizes}, \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0}{preprint v1.0.0}.
+at all ranks and sizes}, \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0}{preprint v1.1.0}.
 \bibitem{stab} R. Gounder and S. Schmidt, \emph{Stability and sharp
 deficits for the Kleitman--West problem},
-\href{https://github.com/Kohze/kleitman-west-stability/releases/tag/v1.0.0}{preprint v1.0.0}.
+\href{https://github.com/Kohze/kleitman-west-stability/releases/tag/v1.0.0}{preprint v1.1.0}.
 \bibitem{EKL} D. Ellis, N. Keller and N. Lifshitz, \emph{On a biased
 edge isoperimetric inequality for the discrete cube},
 \href{https://arxiv.org/abs/1702.01675}{arXiv:1702.01675}.

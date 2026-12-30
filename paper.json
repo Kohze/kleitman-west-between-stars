@@ -27,21 +27,21 @@
   "pages": 21,
   "pdf": {
     "path": "Between-Consecutive-Full-Stars.pdf",
-    "sha256": "aaaeab4be878bff35302cf42b9906e29b23b37c384b0b6dc2a6eb25904335a95",
-    "bytes": 1052259
+    "sha256": "748412b1c304580b68f24a77004fd1d38a0dc334f48a26ae8c0b937d352d26a0",
+    "bytes": 1052595
   },
   "tex": {
     "path": "Between-Consecutive-Full-Stars.tex",
-    "sha256": "2c1212e66da53459143ad6ec2f90249dec923acb717b5bf49845ae489fd7b233",
-    "bytes": 73630
+    "sha256": "2fe68af385ea4b22d47471947d654ffa283ce20f547621552b429ef2b58d3cb6",
+    "bytes": 73922
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.0.0/Between-Consecutive-Full-Stars.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.0.0/Between-Consecutive-Full-Stars.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.1.0/Between-Consecutive-Full-Stars.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.1.0/Between-Consecutive-Full-Stars.tex",
   "repository": "https://github.com/Kohze/kleitman-west-between-stars",
-  "source_directory": "https://github.com/Kohze/kleitman-west-between-stars/tree/v1.0.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-between-stars/tree/v1.1.0/",
   "citation": "Between-Consecutive-Full-Stars.bib",
-  "release": "https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0",
-  "version": "v1.0.0",
+  "release": "https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.1.0",
+  "version": "v1.1.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
@@ -51,23 +51,29 @@
     "FaceSelection": 9
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/BetweenStars.lean",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/FaceSelection.lean"
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/BetweenStars.lean",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/FaceSelection.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_stars.py",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_audit.py",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/deletion_window.py",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/changeover.py",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/middle_profile.py"
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/between_stars.py",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/between_audit.py",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/deletion_window.py",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/changeover.py",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/checks/middle_profile.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/between_audit.json",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/between_stars.txt",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/changeover.json",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/deletion_window.json",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/lean.txt",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/maxima_through_10.csv",
-    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/middle_profile.pdf"
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/between_audit.json",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/between_stars.txt",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/changeover.json",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/deletion_window.json",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/maxima_through_10.csv",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/middle_profile.pdf"
+  ],
+  "changes": "Gives both disjoint-face constructions at the first use of the small-edit argument, including faces with only zeros prescribed.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0",
+  "additional_checks": [
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/audit/face_test.py",
+    "https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/audit/face-test.json"
   ]
 }

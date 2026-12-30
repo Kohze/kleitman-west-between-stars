@@ -1,25 +1,29 @@
 # Between consecutive full stars in the Kleitman-West problem
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.0.0/Between-Consecutive-Full-Stars.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/Between-Consecutive-Full-Stars.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/Between-Consecutive-Full-Stars.bib) · [Download all files](https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.0.0/Between-Consecutive-Full-Stars-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.1.0/Between-Consecutive-Full-Stars.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/Between-Consecutive-Full-Stars.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/Between-Consecutive-Full-Stars.bib) · [Download all files](https://github.com/Kohze/kleitman-west-between-stars/releases/download/v1.1.0/Between-Consecutive-Full-Stars-source.zip)
 
 We derive the limiting deficit in induced average degree at exponential sizes on the Johnson graph. Near the middle the answer involves a minimum of the Takagi profile over mixed faces. We give an asymptotic threshold for face optimality, describe both limiting forms at the threshold and distinguish the containment guarantees for additions and deletions.
 
 The main results use the earlier binomial-bound, boundary and stability preprints. General bias retains a product-space optimization. The finite winner in the critical window remains open.
 
+## Changes in v1.1.0
+
+Gives both disjoint-face constructions at the first use of the small-edit argument, including faces with only zeros prescribed. [Previous edition](https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover the discrete tent function, numerical sign comparisons, finite selection and identities used for containment. The limiting arguments and the full combinatorial theorems are written proofs.
 
-[BetweenStars.lean](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/BetweenStars.lean) (11) · [FaceSelection.lean](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/FaceSelection.lean) (9)
+[BetweenStars.lean](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/BetweenStars.lean) (11) · [FaceSelection.lean](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/lean/FaceSelection.lean) (9)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/lean.txt) records 20 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/evidence/lean.txt) records 20 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 
-First check the unmodified source archive from its top-level directory with `python -B verify.py`. This verifies the manifest and the recorded reports. Use a fresh copy for the remaining commands because some regenerate files. Use Python 3.11 with assertions enabled and the versions in [requirements.txt](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/requirements.txt).
+First check the unmodified source archive from its top-level directory with `python -B verify.py`. This verifies the manifest and the recorded reports. Use a fresh copy for the remaining commands because some regenerate files. Use Python 3.11 with assertions enabled and the versions in [requirements.txt](https://github.com/Kohze/kleitman-west-between-stars/blob/v1.1.0/requirements.txt).
 
 ```text
 python -B checks/between_stars.py
@@ -34,6 +38,14 @@ To repeat the kernel replay, use Lean 4.34.1 with a [built Mathlib checkout](htt
 
 ```text
 python -B checks/replay.py --mathlib PATH_TO_BUILT_MATHLIB
+```
+
+## Additional checks in v1.1.0
+
+Run from the [audit directory](https://github.com/Kohze/kleitman-west-between-stars/tree/v1.1.0/audit) of a fresh source copy using Python 3.11 with assertions enabled. The output files are supplied. Some commands regenerate them.
+
+```text
+python -B face_test.py
 ```
 
 ## Build the paper
