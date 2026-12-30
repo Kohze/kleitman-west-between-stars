@@ -1,0 +1,1583 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Between consecutive full stars in the Kleitman-West problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Between consecutive full stars}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{\vspace{-30pt}\bfseries\color{ink}Between consecutive full stars\\in the Kleitman--West problem}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an additive asymptotic for the maximum average degree of an
+induced subgraph of a Johnson graph at exponential sizes. At an effective
+rank strictly below the middle, the answer involves the isoperimetric
+profile of a biased product measure at successively smaller densities.
+At the middle, a one-variable minimization of a Takagi function describes
+the additional freedom to prescribe both letters. On the balanced slice
+the transition occurs at codimension of order the square root of the rank.
+We also obtain an exact threshold, away from its critical value, for
+optimality of faces with both free counts asymptotic to the rank.
+At the threshold we identify two separated forms of near maximizers
+and show that either can occur along sequences of exact maximizers.
+When one subcritical face size is closer by a fixed factor than
+its competitors, we prove exact containment for additions. For
+deletions we find a further sharp restriction. Exceptional sizes
+arise when a smaller face is almost completely deleted and a few
+words are better placed outside.
+The proof uses entropy loss under restriction to separate families of
+bounded deficit, then compares positive-density pieces inside faces.
+The argument assumes the earlier binomial and slice boundary results.
+\end{abstract}
+
+\section{The profile}
+Write $n=r+b$, $1\le r\le b$, and let $d(\F)=2e(\F)/|\F|$
+for a nonempty family of $r$-sets of $[n]$. Two words are adjacent when
+one exchange takes one to the other. Use natural logarithms except where
+a base is indicated. Define
+\[
+ M_b(y)=\prod_{i=1}^b(1+y/i),\quad Y_b=M_b^{-1}\ (y\ge0),\qquad
+ D_b(\F)=Y_b(|\F|)-d(\F)/b .
+\]
+Let $D_*(m)$ be the minimum at size $m$. We use the sharp inequality
+$D_b\ge0$ of \cite{bin}. At integral $k\le r$, a face prescribing
+$r-k$ ones has size $M_b(k)$ and degree $kb$. For any feasible size put
+\[
+ y=Y_b(m),\quad k=\lceil y\rceil,\quad
+ h=r-k,\quad g=b-k,\quad \theta_b=k-y .
+\]
+Our normalization resolves terms of order $b$ in the average degree.
+
+For $0<p\le1/2$ and a Boolean function $f$ of finitely many independent
+Bernoulli $p$ bits put
+\[
+ I_p(f)=p(1-p)\sum_i \E_p|f_i^1-f_i^0|,\quad
+ \I_p(c)=\lim_{\eps\downarrow0}\inf_{|\E_p f-c|<\eps} I_p(f).
+\]
+Here $f_i^a$ fixes bit $i$ to $a$ and the infimum allows every finite
+dimension. Define, for $t\ge0$,
+\[
+ f_p(t)=\frac{\I_p(p^t)}{(1-p)p^t}-t,\qquad
+ L_p(t)=\lim_{j\to\infty} f_p(t+j) \quad(j\text{ integral}).
+\]
+The limit is an infimum, since prescribing a fresh one gives
+$\I_p(pc)\le p\I_p(c)+p(1-p)c$. Nonnegativity follows from the weak
+biased edge inequality \cite{EKL}, or by applying \cite{bin} to
+fixed-density approximations as below. Thus $L_p$ has period one.
+At $p=1/2$ write
+\[
+ T(x)=\sum_{i\ge0}2^{-i}\dist(2^ix,\mathbb Z),\qquad
+ f(t)=2^t T(2^{-t})-t.
+\]
+By the cube edge theorem, $\I_{1/2}(x)=T(x)/2$ for $0\le x\le1$
+as in \cite{slice}. Thus $f=f_{1/2}=L_{1/2}$ by the doubling identity.
+
+\begin{theorem}\label{main}
+Suppose $b\to\infty$, $y/b\to v\in(0,1]$ and
+$\theta_b\to\theta\in[0,1]$. Put $p=v/(1+v)$.
+\begin{enumerate}
+\item If $h=H$ is fixed then $D_*(m)\to f_p(\theta+H)$.
+\item If $h\to\infty$ and $v<1$ then $D_*(m)\to L_p(\theta)$.
+\item If $h\to\infty$ and $v=1$, suppose
+\[
+ A_b=\max_{0\le l\le h,\ l\in\mathbb Z}
+        \frac{l(g-l)}{b\log 2}\ \longrightarrow\ A\in[0,\infty].
+\]
+Then, with $\lambda=1-\log 2$,
+\[
+ D_*(m)\ \longrightarrow\
+ G_A(\theta)=\min_{0\le a\le\min(A,1)}\{f(\theta+a)+\lambda a\}.
+\]
+\end{enumerate}
+\end{theorem}
+All sequences of exponential sizes admit subsequences of these types.
+On the balanced slice $h=g$, so $A_b=\lfloor g^2/4\rfloor/(b\log2)$.
+The third formula allows a mixed face even when both prescriptions grow.
+For general bias the second formula leaves a product-space optimization
+open. There is no assumption of lexicographic optimality in biased
+measure for arbitrary Boolean functions.
+
+\paragraph{Inputs.}
+We use the fixed-density theorem and adjustment lemma of \cite{slice}.
+In a slice of $R$ ones and $B$ zeros, with $R/(R+B)\to p\in(0,1/2]$
+and sizes of limiting density $c>0$, the minimum of
+$|\partial\F|/((R+B)|\F|)$ tends to $\I_p(c)/c$. Complement families
+when $c>1/2$ and use the small-change bound when $c=1$. If the smaller
+count changes sides at the middle, complement words first.
+We also use the face estimate of \cite{stab}, valid for
+$\min(R,B)\ge c_0 b$ and $\max(R,B)\le b$,
+\begin{equation}\label{shape}
+ Y_b\left(\binom{R+B}{R}\right)-RB/b
+ \asymp_{c_0} (b-R)(b-B)/b .
+\end{equation}
+This paper depends on these preprints, including the finite interval
+verification in \cite{bin}.
+
+\paragraph{Scales.}
+For $N_b=\log M_b$, one has $N_b'(u)=\sum_{i=1}^b(u+i)^{-1}\ge1/2$
+on $[0,b]$, and $N_b'(u)\to\log(1+1/v)$ when $u/b\to v>0$.
+In particular for $w_b\to w>0$ and $1\le w_bm\le M_b(b)$,
+\begin{equation}\label{mass}
+ Y_b(w_bm)=y+\log w/\log(1/p)+o(1).
+\end{equation}
+For $1/m\le w\le1$ we also have
+$Y_b(m)-Y_b(wm)\ge c_v\log(1/w)$, by the upper bound
+$N_b(y)/y=O_v(1)$ on secant slopes ending at $y$, from concavity.
+At $h=H$, the density tends to $p^{H+\theta}$ by the derivative
+estimate. As $rb-d=|\partial\F|/|\F|$, the first assertion follows
+from the fixed-density theorem. The same calculation in the face
+$R=k+j,B=b$ gives an upper bound $f_p(\theta+j)$ for any fixed
+integer $j\ge0$ when $h\to\infty$. In particular the deficits of
+minimizers stay bounded.
+
+
+\section{The cost of interior marginals}
+In this section $r,b,n,m$ denote the current slice and size.
+Shift a family by sorting transposition orbits with ones to the left.
+This preserves size and can only increase the induced edge count
+\cite{all}. A shifted family is closed under replacing $01$ by $10$
+at ordered positions. Let $q_i$ be the marginal probability of a one
+under its uniform law. Write $u=d/(rb)$, $\delta=1-u$, $\beta=r/b$ and
+\[
+ F(t)=(1+t)\log(1+t)-t\log t,\quad
+ H(x)=-x\log x-(1-x)\log(1-x),
+\]
+with zero terms interpreted by continuity. Define
+\[
+ S=\sum_{i=1}^n H(q_i)-bF(\beta u).
+\]
+The shifted inversion identity and the odds inequality \cite{all} give
+\begin{equation}\label{odds}
+ rb\delta=\sum_{i<j}|q_i-q_j|,\qquad S\ge0 .
+\end{equation}
+For clarity, count every internal edge once from its $01$ end. Then
+$d=2\sum_i(i-1)q_i-r(r-1)$, yielding the first equality since the
+marginals decrease. Choose $i$ with weight $(1-q_i)/b$ and set
+$X=q_i/(1-q_i)$, ignoring zero weights. For an independent copy $X'$
+we have $\E X\le\beta$, $\E\min(X,X')=d/b^2$, and
+$\E F(X)=b^{-1}\sum H(q_i)$. The scalar inequality of \cite{all}
+gives $\E F(X)\ge F(\E\min(X,X'))$ if $\E X\le1$.
+
+\begin{lemma}\label{gap}
+For every fixed $0<\alpha<1/2$, if $\alpha\le q_i\le1-\alpha$
+for every $i$, then $S\ge c_\alpha b\delta$ with $c_\alpha>0$.
+\end{lemma}
+\begin{proof}
+The odds law is supported on a fixed compact subinterval of $(0,\infty)$
+and has mean $\beta$. The scalar inequality extends to bounded laws
+by rounding down on finer meshes. It is strict for every nonconstant
+law supported on such an interval. Indeed write its increasing quantile
+as $Q(s)$ on $(0,1)$. The mean and mean minimum are the integrals of
+$Q(s)$ against $1$ and $2(1-s)$ respectively. If the support contains
+three points, take three Lipschitz bumps with disjoint positive-mass
+supports around them, and a nonzero linear combination $\psi$ whose
+composition with $Q$ integrates to zero against both weights. For
+sufficiently small $\eps$, both maps $x\mapsto x\pm\eps\psi(x)$
+preserve order and positivity on the interval. Strict concavity of
+$F$ contradicts equality by averaging the two perturbed costs.
+For two points and mean below one, the same perturbation need preserve
+only the mean minimum. For mean one and mean minimum $z<1$, the
+upper atom has weight $w\in(0,z)$ and the cost is
+\[
+ (1-w)F((z-w)/(1-w))+wF(1+(1-z)/w).
+\]
+This is strictly concave in $w$ by the perspective of $F$, and both
+endpoint limits equal $F(z)$. This proves strictness. Compactness
+now suffices when $\delta$ stays bounded below.
+
+For $\delta\to0$, put $a=\E|X-X'|=2\beta\delta$ and
+$V=\Var X$. If $V=o(a)$, Taylor expansion gives
+$\E F(X)-F(\beta-a/2)=F'(\beta)a/2+o(a)$. Otherwise pass to a
+subsequence with $V\ge c a$. Let $X_+=\beta+(1+\tau)(X-\beta)$
+for a fixed small $\tau>0$ chosen to keep the support uniformly
+positive and bounded. Its mean is $\beta$ and its mean minimum is
+$\beta-(1+\tau)a/2$. Apply strong concavity to
+$X=(X_++\tau\beta)/(1+\tau)$ and the scalar inequality to $X_+$.
+This gives
+\[
+ \E F(X)\ge
+ \frac{F(\beta-(1+\tau)a/2)+\tau F(\beta)}{1+\tau}
+       +c_\alpha' V
+ \ge F(\beta-a/2)+c_\alpha' V-O_\alpha(a^2).
+\]
+As $\beta$ is bounded below, no sequence with $\delta>0$ can
+have $S/(b\delta)\to0$.
+\end{proof}
+
+\section{Separating two ends of a shifted family}
+Let $K=\log(\binom nr/m)$, $\Gamma_\beta(u)=F(\beta)-F(\beta u)$.
+The potential
+\[
+ U=u\{b\Gamma_\beta(u)-K\}
+\]
+is nonnegative. Indeed the binomial bound gives
+$K\le N_b(r)-N_b(ru)\le b\Gamma_\beta(u)$ by integral comparison
+of derivatives. Initially $U=O(1)$ if $D_b=O(1)$ and $y/b$
+is bounded below, since the integral comparison error is at most
+$\log(r/(ru))$ when $u>0$ and $y-ru=D_b$.
+
+\begin{lemma}\label{ends}
+Suppose $r\le b$, $b\to\infty$, $Y_b(m)/b$ is bounded below by
+a positive constant and $D_b=O(1)$. If $K\to\infty$, then for each
+fixed $L$, the probability in a shifted family of some zero among
+the first $L$ bits and some one among the last $L$ bits tends to zero.
+\end{lemma}
+\begin{proof}
+Use the restriction of \cite{slice}. When $r<b$ reveal a uniform
+position and its bit. When $r=b$ independently choose a uniform one
+and a uniform zero in the random word and reveal their locations
+and types. Remove these bits. The remaining law is uniform on the
+child and the child stays shifted. A prime denotes the child. In each
+step $\E[u'\mid r',b']=u$ by survival of each inversion. All one-step
+expectations below are conditional on the present state.
+
+Put $Z=K-K'$, $J=\E Z$, $W=\E(u'-u)^2$. Throughout the first $o(b_0)$
+steps, with $b_0$ the initial larger count, both counts are comparable
+to $b_0$. We claim
+\begin{align}
+ 0\le J\le C\delta,\qquad &\E Z^2\le C\delta,\label{Z}\\
+ \E U'&\le U-uS/n-cb_0W+C\delta/b_0.\label{drift}
+\end{align}
+Here the constants need only depend on the initial lower bound for
+$Y_b(m)/b$. The likelihood ratio of the revelation against its law in
+the full slice is $\exp Z$, bounded above by a constant. Thus
+$\E Z^2\le C J$ by comparing $t\log^2t$ with $t\log t-t+1$.
+For the single rule $J=(b\Gamma_\beta(u)-S)/n$. For the paired rule,
+retaining both entropy remainders in the collision estimate of
+\cite{slice}, one gets
+\[
+ 2J\le\Gamma_1(u)-S/b+\E[\Gamma_1(u')-S'/(b-1)] .
+\]
+Indeed let $A,D$ be the relative entropies of the chosen one and zero
+positions against uniform. Then $A+D=\Gamma_1(u)-S/b$.
+Condition on the chosen one, and sample two vacant locations without
+replacement. Both have a common conditional marginal $Q$. Their mutual
+information is at least $-\log(1-\sum Q_i^2)\ge\log((2b-1)/(2b-2))$,
+by conditioning the independent law on distinctness. Thus the second
+location's average relative entropy against uniform on the remaining
+$2b-2$ places after revealing the first is at least that of $Q$
+against uniform on $2b-1$ places. Hence $J-A\le\E D'$. Interchanging
+letters gives $J-D\le\E A'$, proving the estimate.
+Since $\Gamma_\beta(u)\le(1-u)F(\beta)$, this proves \eqref{Z}.
+
+The second derivative of $x b'\Gamma_{\beta'}(x)$ is
+$-r'[2\log(1+1/(\beta'x))-1/(1+\beta'x)]\le-cb_0$ on $(0,1]$.
+Consequently
+\[
+ \E U'\le u\E[b'\Gamma_{\beta'}(u)]-uK+uJ
+                -c_1 b_0 W+\sqrt{C\delta W}.
+\]
+In the single rule the perspective of $\Gamma_\beta(u)$ is concave
+in the letter counts, since the second derivative in $\beta$ equals
+$-(1-u)/(\beta(1+\beta)(1+\beta u))$. Its expected value is therefore
+at most $(1-1/n)b\Gamma_\beta(u)$. In the paired rule it is
+$(b-1)\Gamma_1(u)$. Here
+$u(\E\Gamma_1(u')-\Gamma_1(u))\le W$ by comparing the second
+derivative to $1/x$ and using $\log t\le t-1$ for the resulting
+relative entropy. At $u=0$ the claim is immediate. The paired rule
+therefore costs at most an extra $W/2$, with $S/(2b)=S/n$ retained.
+Absorb this term and the square root to obtain \eqref{drift}.
+
+Write $K_0,u_0$ for the initial values. We have
+$1-u_0=O((K_0+1)/b_0)$ by the derivative lower bound.
+Take $T_0=\lfloor b_0/\sqrt{K_0}\rfloor$ steps. Summing
+\eqref{drift} and using $U\ge0$ gives
+\[
+ \sum_{j<T_0}\E[u_j S_j/n_j+b_0cW_j]=O(1).
+\]
+By martingale orthogonality $\E(u_j-u_0)^2=O(1/b_0)$ uniformly in
+this range. Also the expected sum of the $J_j$ and the variance
+of the sum of the centered increments $Z_j-J_j$ up to any such
+time are $O(T_0(1-u_0))=O(\sqrt{K_0})$, by \eqref{Z}.
+At an independent uniform time before $T_0$, with probability tending
+to one, $u_j$ is bounded below and $K_j\ge K_0/2$.
+Hence $b_j\delta_j\ge cK_0$ by the potential bound. But
+$\E[u_j S_j]=O(b_0/T_0)=O(\sqrt{K_0})$ at this random time.
+Lemma~\ref{gap} shows that the probability that all marginals are in
+$[\alpha,1-\alpha]$ tends to zero for every fixed $\alpha>0$.
+
+Each of the original $2L$ positions survives with probability
+$1-O(T_0/b_0)$. For any fixed pair among the indicated first and last
+positions we need the first member to have small zero probability or
+the second to have small one probability. An extreme marginal alone
+guarantees this for the two outermost positions. For the other pairs,
+apply the outermost conclusion to the original family conditioned
+on the values of the positions preceding the chosen first position
+and following the chosen last position, and erase the conditioned bits.
+Indeed there are finitely many such patterns. For a pattern of mass
+bounded below the child still has bounded deficit in its own larger
+count. To see this, each fixed coordinate cuts at most $bm$ edges.
+All pattern families embed in the parent and have nonnegative deficit
+computed with $b$, so the weighted sum of these deficits is $O_L(1)$.
+Changing the larger count by $O_L(1)$ changes the normalized deficit
+by $O_L(1)$ by the product formula and the derivative lower bound.
+The log inverse density changes by $O_L(1)$ for a positive limiting
+mass. Reverse and complement if the counts switch sides, preserving
+the endpoint event. Pass to subsequences for the pattern masses and
+discard zero limits. For the outermost pair itself, when both endpoints
+survive, its conditional probability of pattern $01$ is at most
+$\alpha$ unless all marginals lie in $[\alpha,1-\alpha]$. Averaging
+and sending $\alpha$ to zero proves the outermost assertion, and the
+conditioning just described and a finite union bound finish the proof.
+\end{proof}
+
+
+\section{Reduction to positive density in faces}
+For the rest of the proof $b,r,m,y$ refer to the original problem.
+A piece of size $w_bm$ is measured by its contribution per word
+$y-d_{\rm piece}/b$, even on a smaller slice. It is at least
+$Y_b(m)-Y_b(w_bm)$ by embedding. A face with $R$ free ones and $B$
+free zeros is feasible whenever $R\le r$ and $B\le b$.
+
+\begin{lemma}\label{pieces}
+Suppose $y/b\to v>0$ and $D_b(\F)\le C_0$. On a subsequence realizing
+the lower limit of this deficit, for each sufficiently small $\eps>0$
+one can pass further to obtain finitely many pieces with limiting
+weights $w_i>0$ of sum at most one, each of positive limiting density
+inside a feasible face. The pieces may be rearranged in their own
+slices. They have bounded contributions, and
+\[
+ 1-\sum_i w_i\le \frac{C}{\log(1/\eps)},\qquad
+ \liminf D_b(\F)\ge\sum_i w_i\liminf(y-d_i/b)
+                         -\frac{C}{\log(1/\eps)} .
+\]
+The constant depends only on $v,C_0$.
+\end{lemma}
+\begin{proof}
+Shift the current family, reversing and complementing when required
+to put the smaller count first. Restore the original orientation to
+record face counts. Stop and discard any node of mass at most $\eps m$.
+Otherwise, if the first bit is zero with probability at most $\eps$
+or the last is one with probability at most $\eps$, discard that rare
+branch and delete the position on the retained branch. Continue until
+no such step applies or the mass threshold is reached. The total
+number of crossing edges charged by these steps is at most $b$ times
+the number of discarded words, since a rare word has at most $b$
+neighbors across a coordinate cut. A whole discarded node costs no
+extra crossing edges.
+
+At a surviving node take a subsequence so that its relative mass and
+density converge. If the limiting density is positive, keep the node
+as a final piece. Otherwise the two extreme error probabilities exceed
+$\eps$ and the log inverse density diverges. We justify the hypotheses
+of Lemma~\ref{ends} below. For fixed $L$ let $H_L$ count holes
+(zeros) among the first $L$ bits. Then $\E H_L\ge\eps L$ by shifting,
+while $\Pr(H_L=0)\ge\eps-o(1)$ by the last bit and Lemma~\ref{ends}.
+Take $L\to\infty$ sufficiently slowly by a diagonal choice. For every
+$1\le j\le\eps L/2$, the two sides of $H_L<j$ have mass fractions
+at least $\eps/2$ eventually. A crossing edge starts on the side
+$H_L=j$ and corrects one of its $j$ holes. Thus there are at most
+$2bj\Pr(H_L=j)$ crossing edges per word of this node. Some such $j$
+satisfies
+\[
+ j\Pr(H_L=j)\le
+ \left(\sum_{1\le t\le\eps L/2}1/t\right)^{-1}=o(1).
+\]
+Split there and restart the procedure on both sides, shifting each
+independently. These splits cost $o(bm)$ edges in total since each
+child has at most $1-\eps/2$ times the parent mass and the depth
+counting only these splits is bounded in terms of $\eps$. All successive
+one-coordinate deletions on a branch are treated as a single stage,
+so only finitely many subsequence choices are needed.
+
+For the promised justification, at any intermediate stage separate
+all discarded pieces as well as all remaining nodes. With weights $w$
+and current degrees $d_w$, counting the crossing edges gives
+\[
+ \sum_w w(y-d_w/b)\le D_b(\F)+2\eta+o(1),
+\]
+where $\eta$ is the total mass discarded so far. The previous splits
+are the only source of the $o(1)$ error. Shifting has the favorable
+sign. All summands are nonnegative by embedding. A node of weight
+at least $\eps$ therefore has bounded contribution, and its exponential
+size forces both free counts to be linear in $b$ by the binomial
+entropy bound. For its own larger count $b'$ the local deficit is
+bounded since $b'Y_{b'}(wm)\le bY_b(wm)$ by the comparison in
+\cite{stab}, valid as $wm\le M_{b'}(b')$. Its effective rank is
+linear, establishing all hypotheses at the next split by induction.
+
+Finally each discarded piece has weight $w\le\eps$ and contribution
+at least $c_v\log(1/w)$. Hence $c_v\eta\log(1/\eps)\le C_0+2+o(1)$.
+Apply the intermediate inequality once more and drop the discarded
+terms. The conclusion follows on taking limits.
+\end{proof}
+
+\section{Combining pieces below the middle}
+Let $G=\log(1/p)$ and $s_w=\log(1/w)/G$ for $0<w\le1$.
+For $v<1$ and $h\to\infty$, a piece of weight tending to $w>0$
+in Lemma~\ref{pieces} satisfies
+\begin{equation}\label{one}
+ \liminf (y-d_i/b)\ge s_w+L_p(\theta+s_w).
+\end{equation}
+Indeed, writing $N=\binom{R+B}R$ for the size of its face, we have
+$Y_b(N)=y+O(1)$ by positive density and \eqref{mass}.
+As $d_i\le RB$, \eqref{shape} gives $(b-R)(b-B)=O(b)$ and
+$RB/b=y+O(1)$. Since $v<1$, the larger free count is $b-O(1)$.
+Complement words if needed and enlarge that count to $b$ by padding
+with fixed letters. The smaller free count is $k+j$ for a bounded
+integer $j$ which can be made constant on a subsequence. In this
+enlarged slice the density tends to $p^{\theta+j+s_w}\le1$.
+The fixed-density theorem bounds the contribution below by
+$s_w+f_p(\theta+j+s_w)$, proving \eqref{one} by periodicity and
+monotonicity along integer increments. Padding is used only for the
+comparison of degrees.
+
+\begin{lemma}\label{glue}
+If $w_i>0$ sum to one, with finitely many terms, then
+\[
+ L_p(\theta)\le\sum_i w_i\{s_{w_i}+L_p(\theta+s_{w_i})\}.
+\]
+\end{lemma}
+\begin{proof}
+Put $z=p^{\theta+j}$ for a large positive integer $j$. For each $i$
+take independent blocks with events approaching measure $zw_i$ and
+boundary $\I_p(zw_i)$. Their union has limiting mass
+$u=1-\prod_i(1-zw_i)$ with $0\le z-u\le z^2/2$. Add an independent
+event of limiting mass $(z-u)/(1-u)$ by union. This has boundary
+cost $O_p(z^2(1+|\log z|))$. To see the cost, an event of target
+mass $t$ can be obtained by fixing $a=\lfloor\log_p t\rfloor$ ones
+and taking an approximating lexicographic segment of mass $t/p^a$
+on fresh bits. That segment has bounded cost by summing the
+probabilities of its partial prefixes. The fixed bits contribute
+$a(1-p)t$. At $t=0$ take the empty event. Subadditivity under union
+therefore yields
+\[
+ \I_p(z)\le\sum_i\I_p(zw_i)+O_p(z^2(1+|\log z|)).
+\]
+Divide by $(1-p)z$, subtract $\theta+j$ and send $j$ to infinity.
+\end{proof}
+The same construction bounds $L_p$ above uniformly for fixed $p$.
+Complete the weights from Lemma~\ref{pieces} to one by a single
+extra weight $\eta$ if needed. Its cost
+$O_p(\eta(1+\log(1/\eta)))$ vanishes as $\eps\downarrow0$.
+Equations \eqref{one} and Lemma~\ref{glue} give the lower bound in
+part 2 of Theorem~\ref{main}. The upper bound follows from the faces
+$R=k+j,B=b$ already considered, taking $j\to\infty$ after the
+dimension limit.
+
+
+\section{A moving phase at the middle}
+Suppose $v=1$ and $h\to\infty$. Write $s_w=\log_2(1/w)$.
+For a positive-density piece from Lemma~\ref{pieces}, set
+\[
+ l=b-B,\quad j=R+B-b-k,\quad t_b=(b-R)(b-B)/b .
+\]
+Then $t_b=O(1)$ by \eqref{shape} as before, and $j$ is bounded
+because $RB/b=k+j+t_b=y+O(1)$. Both free counts are $b-o(b)$.
+Pass to constant $j$ and $t_b\to a\log 2$. Since
+$0\le l\le h-j$ and $t_b=l(g-j-l)/b$, we have $0\le a\le A$,
+clipping $l$ to $[0,h]$ at a cost $O_j((g+1)/b)$ if necessary.
+The exact cancellation
+\begin{equation}\label{transport}
+ \log\frac{\binom{R+B}R}{M_b(k+j)}
+ =\sum_{i=1}^{l}\log\left(1+\frac{b-R}{k+j+i}\right)
+ =t_b+o(1)
+\end{equation}
+uses the factors with the numerator in increasing order. The relative
+error of the sum against $t_b$ is $O((g+|j|)/b)$ when $t_b>0$.
+Hence the limiting density is $c=2^{-(\theta+j+a+s_w)}\le1$.
+Since $(R+B)/b\to2$, the fixed-density theorem gives
+\[
+ \liminf(y-d_i/b)\ge
+ -\theta-j-a\log 2+T(c)/c
+ =s_w+f(\theta+s_w+a)+\lambda a
+ \ge s_w+G_A(\theta+s_w).
+\]
+Here allowing every $a\le A$ gives the same minimum as truncating
+at one by periodicity and $\lambda>0$.
+
+Conversely, for any fixed $a\in[0,\min(A,1)]$ take $j=1$ and choose
+$0\le l\le h-1$ so $l(g-1-l)/b\to a\log2$. This is possible since
+the maximum differs from $A_b\log2$ by $O((g+1)/b)$ and consecutive
+steps are $o(1)$. Choose the face $R=k+1+l$, $B=b-l$. The limiting
+density for weight one is strictly between zero and one. The upper
+direction of the fixed-density theorem and \eqref{transport} give
+the corresponding value $f(\theta+a)+\lambda a$.
+
+\begin{lemma}\label{middlemerge}
+For $0<w\le1/2$ and real $t\ge0$,
+\[
+ G_A(t)\le (1-w)\{s_{1-w}+G_A(t+s_{1-w})\}
+       +w\{s_w+G_A(t+s_w)\}-w.
+\]
+\end{lemma}
+\begin{proof}
+For $x,y\ge0$ with $x+y\le1$ the ordinary cube boundary satisfies
+\[
+ T(x+y)\le T(x)+T(y)-2\min(x,y).
+\]
+For dyadic masses put nested lexicographic segments of densities
+$x,y$ in the two halves of a cube. Their union has normalized cost
+at most $(T(x)+T(y)+|x-y|)/2$ in $T$ units. Use
+$2T((x+y)/2)=x+y+T(x+y)$ and pass to general masses by continuity.
+Also $0\le f\le2/3$. For the upper bound reduce the argument to
+$[0,1]$ and use $2^t\le1+t$ there. Group successive pairs of summands of $T$.
+Each pair starting at $2i$ contributes at most $4^{-i}/2$ by the
+two-term tent bound, giving $T(x)\le2/3$.
+
+Choose a minimizing phase $a$ for the larger child $t+s_{1-w}$.
+Apply the last boundary inequality to $(1-w)2^{-t-a}$ and
+$w2^{-t-a}$ and divide by $2^{-t-a}$. Subtract $t+a$ and add
+$\lambda a$. The saving is $2w$. Replacing the smaller child's
+fixed-phase cost by its minimum consumes at most
+$w(2/3+\lambda)<w$. This proves the assertion.
+\end{proof}
+Iterating the lemma without its strict saving gives the weight
+inequality of Lemma~\ref{glue} with $G_A$ in place of $L_p$, since
+$s_{uv}=s_u+s_v$. Add any missing weight as before. Sending
+$\eps\downarrow0$ proves the lower bound and completes
+Theorem~\ref{main}.
+
+\section{Consequences at the middle}
+\begin{corollary}\label{explicit}
+If $1/2\le 2^{-\theta}\le 3/4$ and $A\ge1-\theta$, then
+\[
+ G_A(\theta)=(1-\log 2)(1-\theta).
+\]
+For $\theta<1$ in this interval the unique minimizing phase is
+$a=1-\theta$.
+\end{corollary}
+\begin{proof}
+Phases exceeding $1-\theta$ cost strictly more by nonnegativity
+of $f$. For $a\le1-\theta$ set $x=2^{-\theta-a}$.
+Then $f(\theta+a)+\lambda a=T(x)/x+\log x-\lambda\theta$.
+On $[1/2,3/4]$ the first two terms of the series for $T$ sum to
+$1/2$. The function $x(\lambda-\log x)$ equals $1/2$ at $1/2$
+and has derivative $-\log(2x)<0$ to its right. This proves the claim.
+\end{proof}
+
+For example, on $r=b$ with $\theta_b\to1/2$, the limiting deficit at $g=o(\sqrt b)$ is
+$f(1/2)\simeq0.384316$. If $g/\sqrt b\to c\ge\sqrt{2\log 2}$,
+the limit is $(1-\log 2)/2\simeq0.153426$. These are two sequences
+at the same fractional binomial rank. For construction one may
+round $M_b(k-1/2)$ to the nearest integer since its relative rounding
+error is exponentially small.
+
+\begin{corollary}\label{cut}
+Under part 3 of Theorem~\ref{main}, suppose $D_b(\F)-D_*(m)\to0$.
+If $\F=\F_1\sqcup\F_2$ with $|\F_1|/m\to w\in(0,1/2]$, then
+\[
+ \liminf \frac{e(\F_1,\F_2)}{bm}\ge w/2 .
+\]
+\end{corollary}
+\begin{proof}
+Apply part 3 to each child in the original slice. By \eqref{mass}
+the effective ranks decrease by $s_w+o(1)$ and $s_{1-w}+o(1)$.
+A bounded change in $k$ changes $A_b$ by $O((g+1)/b)=o(1)$,
+and $G_A$ is continuous and periodic, so rounding across an integer
+has no effect. Count the crossing contribution $2e(\F_1,\F_2)/(bm)$
+and apply Lemma~\ref{middlemerge}.
+\end{proof}
+
+
+\section{Structure of near maximizers at the middle}\label{struct}
+Write $s_w=\log_2(1/w)$, and call a sequence asymptotically optimal
+if $D_b(\F)-D_*(m)\to0$. A \emph{signed lexicographic segment} reads
+the free coordinates in some order, choosing independently for each
+position which bit comes first. The order and these preferences are
+fixed before reading a word. We use segments of a specified size in
+the slice itself.
+
+\begin{theorem}\label{lexstructure}
+Under part 3 of Theorem~\ref{main}, every asymptotically optimal
+sequence has the following description after taking a subsequence.
+There are feasible faces $C$ of free counts $R,B$ and an integer
+$j$ such that
+\begin{align*}
+ R+B&=b+k+j,\qquad
+ \frac{(b-R)(b-B)}{b\log2}\to a,\\
+ c&=\lim m/|C|=2^{-(\theta+j+a)}\in(1/2,1].
+\end{align*}
+Here $a$ minimizes the formula for $G_A(\theta)$.
+The family differs by $o(m)$ words from a signed lexicographic
+segment of size $\min(m,|C|)$ in $C$. The conclusion applies on
+a further subsequence of every subsequence. In particular it holds
+without any shifting assumption on the initial family.
+\end{theorem}
+
+The strict inequality $c>1/2$ removes the ambiguity of leaving
+one more fixed letter inside a segment of half density. We prove
+the theorem in three steps.
+
+\subsection{Small cuts have a growing cost}
+The next estimate concerns a fixed limiting phase, including $A=0$.
+Put $B_A(t)=t+G_A(t)$ for $t\ge0$. For fixed $t$ we claim
+\begin{equation}\label{steep}
+ \lim_{\eta\downarrow0}
+ \frac{(1-\eta) B_A(t+s_{1-\eta})+\eta s_\eta-B_A(t)}
+      {\eta}=+\infty .
+\end{equation}
+We first record a one-sided property at every fixed $x\in(0,1]$.
+For any integer $K>0$ and all sufficiently small $z>0$,
+\begin{equation}\label{lefttent}
+ T(x-z)\ge T(x)-T(z)+2Kz .
+\end{equation}
+Read the binary expansion of $x$ with trailing ones at a dyadic
+point. Choose $d$ so the first $d$ digits include at least $K$ ones.
+On a left neighborhood of $x$ the first $d$ tents have total slope
+at most $d-2K$. The rest is $2^{-d}T(2^d x)$ at $x$. Termwise
+subadditivity of distance to the integers bounds the decrease of
+this tail by $2^{-d}T(2^d z)$. For $z\le2^{-d}$ the first $d$ terms
+of $T(z)$ sum to $dz$, proving \eqref{lefttent}.
+
+Let $L=\min(A,1)$, $H(u)=T(2^{-u})/2^{-u}$, and $s=s_{1-\eta}$.
+Then $B_A(t)=\min_{0\le a\le L}\{H(t+a)-a\log2\}$.
+Choose a minimizer $a$ for $B_A(t+s)$. If $a+s\le L$, using $a+s$
+at $t$ gives $B_A(t+s)\ge B_A(t)+s\log2$, which suffices.
+Otherwise put $x=2^{-t-L}$ and $x-z=2^{-t-s-a}$.
+Here $0<z\le x\eta$. Comparing with the endpoint $L$ at $t$
+and using $T\ge0$ gives
+\[
+ B_A(t+s)-B_A(t)\ge [T(x-z)-T(x)]/x .
+\]
+By $T(z)\le z(\log_2(1/z)+2/3)$ and \eqref{lefttent}, the right
+side is at least $-\eta(s_\eta+\log_2(1/x)+2/3-2K)$ for small enough
+$\eta$, since $z(\log_2(1/z)+2/3-2K)$ is then increasing up to
+$x\eta$. As $K$ is arbitrary and $B_A(t+s)$ stays bounded, this
+proves \eqref{steep}.
+
+\begin{corollary}\label{leak}
+For a sequence as in Theorem~\ref{lexstructure} there is a constant
+$\delta_0>0$ depending only on the limiting parameters such that for
+any sequence of faces $C$,
+\[
+ |\F\setminus C|/m\le\delta_0
+ \quad\Longrightarrow\quad |\F\setminus C|/m\to0.
+\]
+\end{corollary}
+\begin{proof}
+If the exterior fraction tends to $\eta\in(0,\delta_0]$ along a
+subsequence, split at $C$. The exterior vertices have at most
+$n\le2b$ neighbors each in $C$. Apply Theorem~\ref{main} to the
+inside part in the original slice as in Corollary~\ref{cut},
+and the binomial bound to the outside part. By \eqref{mass},
+\[
+ G_A(\theta)\ge (1-\eta)\{s_{1-\eta}+G_A(\theta+s_{1-\eta})\}
+                     +\eta s_\eta-4\eta .
+\]
+This contradicts \eqref{steep} at $t=\theta$ for sufficiently small
+$\delta_0$, since subtracting $t$ inside $B_A$ costs only $O_t(\eta)$
+in this comparison.
+\end{proof}
+
+\subsection{Dense families with the optimal boundary}
+\begin{lemma}\label{lexdense}
+In a slice of $N$ coordinates with proportion of ones tending to
+$1/2$, let a family of density tending to $c>0$ have boundary
+divided by $N$ times the size of the whole slice tending to $T(c)/2$.
+It differs from some signed lexicographic segment of its own size
+by a vanishing fraction of the slice.
+\end{lemma}
+\begin{proof}
+The conclusion for $c=1$ is immediate. Write $f$ for the indicator
+and $P$ for the normalized boundary in the hypothesis. Use the
+Wimmer--Friedgut theorem on the slice \cite[Theorem 6.3]{Filmus}.
+Indeed $\sum_{i<j}\Pr(f(X)\ne f(X^{ij}))=2NP=O(N)$ for uniform
+$X$, so the total influence in that normalization is bounded, and
+the letter proportions stay bounded away from zero. For any fixed
+$\rho>0$ one may thus select a bounded set $S$ of coordinates with
+$\E\Var(f\mid X_S)\le\rho$, by the least squares property of
+conditional expectation. Complement words if necessary.
+
+Pass to a subsequence on which $|S|$ is fixed and the conditional
+means converge entrywise to $Q$ after reindexing. The law of $X_S$
+tends to the uniform cube law. Thus $\E Q=c$ and
+$\E Q(1-Q)\le\rho$. As in the fixed-density proof of \cite{slice},
+\[
+ \int_0^1 I_{1/2}(\mathbf 1_{\{Q>u\}})\,du
+ =\tfrac14\sum_{i\in S}\E|Q_i^1-Q_i^0|\le T(c)/2 .
+\]
+Indeed, condition on the other bits of $S$. A uniform exchange of
+bit $i$ with an opposite bit outside $S$ couples the conditional
+laws with bit $i$ fixed to one and zero. Counting both directions,
+the coefficient multiplying the absolute difference of conditional
+means is $R'(N'-R')/(NN')$ with $R'$ ones on $N'=N-|S|+1$
+unexposed coordinates. It tends to $1/4$. The exchanges used for
+different $i$ are disjoint.
+
+For some $u\in[\sqrt\rho,1-\sqrt\rho]$ the integrand is at most
+$T(c)/(2(1-2\sqrt\rho))$. The indicator at that threshold, read on
+the slice, disagrees with $f$ on at most $\sqrt\rho+o(1)$ of the
+words by the conditional means. Its cube density $c'$ is within
+$\sqrt\rho$ of $c$. The cube boundary excess in $I_{1/2}$ units
+above $T(c')/2$ is $o_{\rho\downarrow0}(1)$ by continuity.
+By Ellis, Keller and Lifshitz \cite[Theorem 1.5]{EKLfull}, its
+cube distance in probability from a signed lexicographic segment
+is bounded by an absolute constant times this excess. Here
+$I_{1/2}$ is one half of the undirected cube boundary divided by
+the number of cube vertices. Transfer the distance to the slice
+using convergence on $S$. Reading $S$ first, the resulting union
+of full prefixes is an initial segment in the slice. Adjust its
+size to the required size, at most doubling the discrepancy.
+Taking $\rho\downarrow0$ proves the assertion by the subsequence
+criterion.
+\end{proof}
+
+\subsection{Recovering an arbitrary near maximizer}
+\begin{proof}[Proof of Theorem~\ref{lexstructure}]
+First suppose a face $C$ has $|C|=O(m)$ and contains all but
+$o(m)$ of $\F$. We explain how to choose such a face with size
+at most $2m+o(m)$. The crossing contribution from the omitted
+vertices is $o(bm)$. Their contribution to the deficit measured
+against $y$ is nonnegative by the binomial bound. Hence the inside
+part has $y-d_{\rm in}/b\le G_A(\theta)+o(1)$. The calculation
+leading to \eqref{transport} applies with limiting weight one,
+using only positive limiting density and bounded contribution.
+It forces equality in the fixed-density limit and a minimizing
+phase. In particular $R/b,B/b\to1$. After passing to a subsequence,
+the density tends to $c'=2^{-(\theta+j'+a)}$ with $j'$ integral.
+Lemma~\ref{lexdense} applies inside $C$.
+If $c'\le1/2$, fix the first $d=\lfloor\log_2(1/c')\rfloor$
+preferred bits of this segment, retaining a fraction $2^{-d}+o(1)$
+of the face. The segment misses containment in that prefix by at
+most $o(m)$ words, since its limiting density is at most $2^{-d}$.
+Taking $d=0$ if $c'>1/2$, the new density tends to
+$c=2^dc'\in(1/2,1]$. The phase changes by $o(1)$ and $j=j'-d$.
+Intersecting the segment with the prefix and adjusting its size
+gives the claimed approximation.
+
+We next obtain an initial face for a shifted family. Repeatedly
+delete a coordinate with endpoint error at most a fixed $\eps$,
+retaining the common bit as in Lemma~\ref{pieces}. Stop when
+neither endpoint qualifies or the mass has fallen to at most half.
+At every stage the discarded fraction $\eta_b$ satisfies
+$c_v\eta_b\log(1/\eps)\le D_b(\F)+2\eta_b$, by the same accounting
+with no two-sided split. Choose $\eps$ small enough to ensure
+$\eta_b<\min(1/2,\delta_0)$ throughout. The retained set is exactly
+the intersection with a face, so Corollary~\ref{leak} gives
+$\eta_b=o(1)$. If the remaining density tends to zero on a
+subsequence, the prefix split of Lemma~\ref{pieces} produces a cut
+of two positive limiting weights at cost $o(bm)$. Adding all the
+discarded words to one side adds at most $b\eta_bm$ crossing edges.
+There are no intervening compressions, since fixing coordinates
+preserves shifting. This contradicts Corollary~\ref{cut}. Thus the
+remaining face has size $O(m)$ and the preceding paragraph applies.
+
+Finally undo the compressions. Every intermediate family remains
+asymptotically optimal. Use the property of having some face of
+size at most $3m$ with exterior fraction at most $\delta_0$. The
+shifted family has this property eventually. If there is a first
+reverse step losing it along a subsequence, the preceding family
+has exterior fraction $o(1)$ for its witnessing face by
+Corollary~\ref{leak}. Release any prescriptions on the two positions
+of this step. The enlarged face is invariant under the transposition,
+so the input and output of the compression have identical counts
+inside it. Its size increases by a bounded factor since both free
+counts are asymptotic to $b$ by the first paragraph. The input now
+has a face of size $O(m)$ containing all but $o(m)$ of its words.
+The first paragraph reduces this to size at most $2m+o(m)$ on a
+further subsequence, a contradiction. This proves the result with
+no error accumulated over the compression sequence.
+\end{proof}
+
+\section{An exact threshold for mixed faces}
+The change in the leading term has a finite extremal consequence.
+Assume $R\le r\le b$, $B\le b$, $R/b,B/b\to1$ and put
+\[
+ N=\binom{R+B}R,\quad \tau_b=(b-R)(b-B)/b,\quad
+ W(x)=T(x)-x(1-\log(2x)) .
+\]
+Let $x_*$ be the first zero of $W$ strictly after $1/2$ on $[1/2,1]$,
+and $\tau_*=\log(2x_*)$. Then
+\[
+ 0.5579781743460<\tau_*<0.5579781743461.
+\]
+We justify the definition and the numerical enclosure below.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{evidence/middle_profile.pdf}
+\caption{Left, the two extreme cases of the middle-slice profile.
+Allowing both prescriptions lowers the deficit over much of the
+unit interval. Right, the first zero of $W$ after $1/2$ determines
+the threshold. The plot is a sampled approximation. The enclosure
+uses the rational calculation below.}
+\end{figure}
+
+\begin{theorem}\label{sharp}
+Assume the preceding hypotheses.
+\begin{enumerate}
+\item If $\limsup\tau_b<\tau_*$, then eventually the only maximizing
+families at size $N$ are the faces of unordered free counts $\{R,B\}$
+in feasible orientations. Put $s=|m-N|$ and $p_0=r+b-R-B$, the
+number of prescribed bits. For feasible $m$ such that
+\[
+ s=o(N/b),\qquad
+ \liminf\frac{\log_2(N/(1+s))}{1+p_0}>1 ,
+\]
+every maximizer lies inside such a face for $m\le N$ and contains one
+for $m\ge N$. In particular this covers $s\le N\exp(-\gamma b)$
+for every fixed $\gamma>0$, since $p_0=o(b)$.
+\item If $\liminf\tau_b>\tau_*$, then eventually these faces do not
+maximize at size $N$.
+\end{enumerate}
+Corollary~\ref{transition} treats sequences converging to the threshold.
+\end{theorem}
+
+\subsection{The crossing of the Takagi function}
+We have $W(1/2)=0$, $W>0$ on $(1/2,3/4]$ by the two-term bound,
+and $W(7/8)<0$. On a dyadic mesh interval $[a,a+d]\subset[1/2,1]$
+of length $d=2^{-j}$, the first $j$ terms of $T$ are affine and
+match its endpoint values. The remaining terms dominate
+$\min(x-a,a+d-x)$. For $x(1-\log(2x))$ the excess over its endpoint
+chord is at most $(x-a)(a+d-x)$ by the second derivative bound $2$.
+Hence if $W$ is nonnegative at both ends it is strictly positive in
+the interior.
+
+No dyadic $x>1/2$ can give equality. Indeed this would make $\log(2x)$
+a positive rational $p/q$. For completeness, if $\exp(p/q)$ is rational,
+take $P(t)=t^j(p-qt)^j/j!$ with positive integer $j$. All endpoint
+derivatives at $0,p/q$ are integers by expansion at either end.
+Integration by parts makes the integral of $e^t P(t)$ from $0$ to $p/q$
+an integer after multiplication by the fixed denominator of $\exp(p/q)$.
+It is positive and tends to zero, a contradiction.
+
+Thus starting at $[1/2,1]$ we bisect, taking the left half when the
+midpoint is negative for $W$ and the right half when positive.
+The chord test excludes every discarded interval to the left.
+Negative values occur arbitrarily close to the right of $x_*$.
+For the numerical certificate, at each midpoint use
+$z=(2x-1)/(2x+1)$ and enclose $\log(2x)$ by
+\[
+ 2\sum_{j=0}^{23}\frac{z^{2j+1}}{2j+1}
+ \quad\text{with a nonnegative remainder at most}\quad
+ \frac{2z^{49}}{49(1-z^2)}.
+\]
+The finite dyadic sum for $T$ is exact. After 48 decisions we have
+\[
+ 491775211697915 < 2^{49} x_* < 491775211697916 .
+\]
+The same logarithm
+bounds give the stated enclosure. The accompanying rational check
+reproduces all the decisions.
+
+\subsection{Comparing the limiting values}
+Pass to $\tau_b\to\tau\in(0,\infty)$. Write $k_0=R+B-b$ and
+$a_0=\tau/\log2$. Formula \eqref{transport} with $k+j=k_0$ gives
+\[
+ Y_b(N)=k_0+a_0+o(1),\qquad RB/b=k_0+\tau_b .
+\]
+Indeed the proof of that formula uses only $R/b,B/b\to1$ and bounded
+$\tau_b$. Both $b-R$ and $b-B$ diverge, so $r-\lceil Y_b(N)\rceil$
+diverges as well. On any subsequence where $A_b$ converges its limit
+is at least $a_0$, by taking $l=b-B$ clipped by $O(1)$ as needed.
+The phase is $-a_0$ modulo one. The face costs $\lambda a_0+o(1)$.
+
+For $0<a_0\le1$, test the profile at $\theta=1-a_0$. On $0\le a\le a_0$
+the difference from $\lambda a_0$ is
+$W(x)/x$ with $x=2^{-\theta-a}$ ranging over $[1/2,e^\tau/2]$.
+Larger $a$ are strictly worse. Consequently if $0<\tau<\tau_*$
+the unique minimizing phase is $a_0$. If $\tau_*<\tau\le\log2$ a
+strictly better value exists. For $\tau>\log2$ one may reduce $a_0$
+modulo one, saving a positive amount. For $\tau_b\to\infty$ the face
+deficit diverges by \eqref{shape} whereas a star construction has
+bounded deficit. This proves part 2 by subsequences.
+
+\subsection{The two alternatives at the threshold}
+\begin{corollary}\label{transition}
+Suppose $\tau_b\to\tau_*$ and $m/N\to1$. Every asymptotically
+optimal sequence has, on a further subsequence of every subsequence,
+one of the following forms up to $o(m)$ edits.
+\begin{enumerate}
+\item A full face $C'$ with $R'+B'=R+B$ and $|C'|/N\to1$.
+\item A signed lexicographic segment in a face $C''$ with
+$R''+B''=R+B+1$, $(b-R'')(b-B'')=o(b)$ and $m/|C''|\to x_*$.
+\end{enumerate}
+Both forms occur among asymptotically optimal families. Their
+symmetric difference divided by $m$ is at least $2-1/x_*-o(1)$.
+For exact maximizers in the size window of Theorem~\ref{sharp},
+the first alternative implies its exact nesting conclusion.
+At $m=N$, there are sequences converging to the threshold with
+only the first alternative among exact maximizers, and other such
+sequences with only the second.
+\end{corollary}
+\begin{proof}
+Put $a_*=\tau_*/\log2$. We have $\theta=1-a_*$ and $k=k_0+1$
+eventually in the sense that $\theta_b\to\theta$ and $k=k_0+1$
+for all large $b$. The same face comparison applies when $m/N\to1$
+by \eqref{mass}. On $[1/2,x_*]$ the only zeros of $W$ are the
+endpoints, so the minimizing phases are exactly $a_*$ and zero.
+Theorem~\ref{lexstructure} gives the two forms since $c>1/2$
+forces respectively $j=-1$ and $j=0$.
+
+For the first form, at $m=N$ take the given face. For $m/N\to1$
+remove or add $o(m)$ words by the small-edit construction below.
+For the second, take a star of free counts $(k_0+1,b)$ and its first
+$m$ words in lexicographic order. Its density tends to $x_*$. To
+justify boundary convergence of the segment, stop after $d$ bits.
+All but at most one prefix are full or empty. The union of the full
+prefixes has limiting boundary in the fixed-density normalization given
+by its $d$-bit cube boundary, by direct sampling of the fixed bits.
+At a dyadic ambiguity either choice of the last prefix gives an error
+vanishing with $d$. For the partial prefix, the cut leaving its face
+costs at most $d$ times its relative mass in this normalization.
+The internal boundary of the remaining lexicographic segment costs
+$O(2^{-d})$ in the limit by the lexicographic bound in \cite{slice},
+since the residual density $t$ satisfies $t(1+\log(1/t))=O(1)$.
+Thus the total error is $O((d+1)2^{-d})$ and the cube limit is
+$T(x_*)/2$. This attains the phase-zero value.
+
+For completeness, to make the small edits in the first form,
+deletions can be chosen lexicographically in the face. For additions
+reverse a prescribed one to zero and fix a free one, obtaining a
+disjoint face with free counts $(R,B-1)$ and size comparable to $N$.
+Use a lexicographic segment there. In either construction the edited
+set, of size $s=o(m)$ when nonempty, has average degree at least
+$RB-O(b(1+\log(m/s)))$ by \cite{slice}, taking the smaller count
+first. Counting internal edges of the deleted set as savings, or
+retaining those of the added set, gives degree at least
+$RB-o(b)$.
+
+The first face fixes one more position than the second. It therefore
+fixes at least one free bit of the second, leaving intersection at
+most $(1/2+o(1))|C''|$ since both free proportions tend to $1/2$.
+This proves separation. The exact conclusion in the first case
+follows from the nesting argument below, which only needs closeness
+to a face of the stated sum and size.
+
+Finally take $r=b$, $R=B=b-\lfloor\sqrt{\sigma b}\rfloor$ at fixed
+$\sigma$ on either side of $\tau_*$. For each of two sequences
+$\sigma_i\to\tau_*$ from opposite sides, choose successively larger
+$b_i$ where the respective conclusions of Theorem~\ref{sharp}
+hold at $m=N$, with $|\tau_{b_i}-\sigma_i|<1/i$. On the upper
+side the first form is impossible even on a subsequence by exact
+nesting. On the lower side only faces maximize. Thus convergence of
+$\tau_b$ alone cannot select a finite winner at the critical value.
+\end{proof}
+
+\subsection{Stability at a subcritical face}
+For $\tau_b\to\tau<\tau_*$ and $m/N\to1$, every asymptotically
+optimal family differs by $o(m)$ words from a face $C'$ with
+\begin{equation}\label{same}
+ R'+B'=R+B,\qquad |C'|/N\to1 .
+\end{equation}
+For $\tau=0$, the near-star theorem of \cite{stab} gives vanishing
+deficit since $m/M_b(k_0)\to1$. Stability there and the integer
+comparison of the sums of free counts give \eqref{same}. For
+$0<\tau<\tau_*$ the unique phase $a_0$ and $\theta=1-a_0$ force
+$j=-1$ and $c=1$ in Theorem~\ref{lexstructure}. The conclusion on
+the full sequence follows by contradiction and passage to a subsequence.
+
+\paragraph{Comparing close faces.}
+For a face $C'$ of the indicated sum with $N'=|C'|$, put
+$e=|\F\triangle C'|/m=o(1)$. Then
+\begin{equation}\label{ratio}
+ |R'B'-RB|/b\le|\log(N'/N)|=O(e+|m/N-1|).
+\end{equation}
+For a step from $(i,j)$ to $(i+1,j-1)$ with $j\ge i+2$, use
+$(j-i-1)/b\le\log(j/(i+1))$, then telescope.
+Let $H=C'\setminus\F$ and $E=\F\setminus C'$. Counting edges gives
+\begin{equation}\label{local}
+ d(\F)\le R'B'(1-e)+ebY_b(em)+2ne
+\end{equation}
+for nonzero $e$, since each exterior word has at most $n$ neighbors
+inside the face and the binomial bound applies separately to $H,E$.
+As $Y_b(m)-RB/b=O(1)$, \eqref{ratio} and \eqref{local} imply
+\[
+ e(c_1\log(1/e)-C)\le (RB-d(\F))/b+O(|m/N-1|).
+\]
+These comparisons also hold for the first form of
+Corollary~\ref{transition}.
+
+\subsection{Removing a set of prescribed size}
+For $Z\subseteq X$ let $L_X(Z)=e(X)-e(X\setminus Z)$, the number
+of edges of $X$ touching $Z$. The following selection argument avoids
+paying twice for every edge within the set of words moved.
+
+\begin{lemma}\label{trim}
+Let $X$ be a nonempty family in a Johnson graph of positive degree
+$P$ whose larger letter count is $j\le b$. Suppose every nonempty
+subfamily of $X$ has average degree at most $U$. For each
+$1\le t\le |X|$ there is $Z\subseteq X$ of size $t$ with
+\[
+ \frac{2L_X(Z)}{t}
+ \le U\left(2-\frac{bY_b(t)-b(b-j+5)}{P}\right).
+\]
+\end{lemma}
+\begin{proof}
+Suppose we still need $q$ vertices and the remaining family is $X'$.
+Take a lexicographic segment $S$ of size $q$ in the ambient graph
+with the smaller letter count first. By \cite[proof of Theorem 2]{all}
+its average degree is at least $j(Y_j(q)-3)$. Since
+$Y_j(q)\ge Y_b(q)$ and $Y_b(q)\le b$, this is at least
+$bY_b(q)-b(b-j+3)$.
+
+Intersect $X'$ with a uniformly permuted copy of $S$, obtaining $V$.
+Write $p$ for the density of $S$. Vertex and directed edge transitivity
+give
+\[
+ \E |V|=p|X'|,\qquad
+ \E L_{X'}(V)=p\big(2-d(S)/P\big)e(X').
+\]
+Indeed each endpoint is hit with probability $p$ and both are hit
+with probability $p\,d(S)/P$. Thus some nonempty intersection has
+$2L_{X'}(V)/|V|\le U(2-d(S)/P)$, by the ratio of expectations.
+Delete this intersection and repeat. There is no overshoot since
+$|V|\le q$. The losses telescope. At each step
+$Y_b(t)-Y_b(q)\le2\log(t/q)$, and
+\[
+ \sum_{\rm steps}|V|\log(t/q)
+ \le\int_0^t\log(t/x)\,dx=t
+\]
+by integrating over the intervals $[q-|V|,q]$. This proves the
+lemma including the constant $5$.
+\end{proof}
+
+\subsection{Exact nesting}
+Let $s=|m-N|$ in the window of Theorem~\ref{sharp}. Use the
+small-edit construction of Corollary~\ref{transition} in the given
+face. It works unchanged for the present counts. For additions when
+only a zero is prescribed, reverse the letters in that construction.
+If no bit is prescribed, additions are infeasible. For $s>0$ this gives
+\[
+ RB-d(\F)\le O\big(b(s/m)(1+\log(m/s))\big)
+\]
+for an optimizer. At $s=0$ the difference is nonpositive.
+The comparisons following \eqref{local} imply $em=O(s)$, including
+$e=0$ at $s=0$. Indeed $x\log(1/x)$ is increasing near zero and
+its ratio at $Kx$ and $x$ tends to $K$ for every fixed $K>0$.
+Distinct sizes at fixed sum differ by a factor at least $1+1/b$
+by the step ratio above. As $s=o(N/b)$, necessarily $N'=N$ and the
+unordered counts agree. This proves the result at $s=0$.
+
+Set $D=RB$, $p_0=r+b-R-B$, and suppose both $H,E$ are nonempty.
+Write $L=\max(|H|,|E|)$ and $t=\min(|H|,|E|)$. Every subfamily
+of either error set has average degree at most $U=bY_b(L)$. Put
+$\Delta=(D-U)/b$. The window implies
+\begin{equation}\label{margin}
+ \Delta-p_0\longrightarrow+\infty .
+\end{equation}
+In fact $Y_b(m)=D/b+O(1)$ and $L=O(s)$. If $\log(m/L)$ is
+bounded below by a positive multiple of $b$, use the secant bound
+and $p_0=o(b)$. Otherwise pass to $\log(m/L)=o(b)$, when the
+derivative estimate gives
+$Y_b(m)-Y_b(L)=(1+o(1))\log_2(m/L)$. Apply the strict ratio in
+the window and $\log(m/L)\to\infty$. These alternatives suffice
+by subsequences.
+
+Use Lemma~\ref{trim} on the larger error set $X$, in the face if
+$X=H$ and in the original slice if $X=E$. The resulting $t$-set
+$Z$ satisfies
+\begin{equation}\label{improve}
+ 2L_X(Z)/t+bY_b(t)+2n<2D .
+\end{equation}
+To see this put $Q=bY_b(t)$ and take the ambient degree $P$ and
+larger count $j$ of the lemma. We have $D\le P$, $U\le D$
+eventually, and $Q\le U$. The lemma gives
+\begin{align*}
+ 2L_X(Z)/t+Q
+ &\le 2U+(1-U/P)Q+b(b-j+5)\\
+ &\le 2D-b\Delta+(P-D)+b(b-j+5).
+\end{align*}
+In the face $P=D$ and $b-j\le p_0$. In the original slice $j=b$
+and $P-D=rb-RB\le bp_0$. Thus \eqref{margin} gives \eqref{improve}.
+
+When $X=H$, delete all of $E$ and fill $Z$. The gain inside the
+face is $Dt-L_H(Z)$, and the loss is at most $t(Q/2+n)$.
+When $X=E$, delete $Z$ and fill all holes. The gain inside the face
+is $Dt-e(H)\ge t(D-Q/2)$ and the loss is at most $L_E(Z)+nt$.
+Both changes are strict improvements by \eqref{improve}, a
+contradiction. This proves nesting and completes Theorem~\ref{sharp}.
+
+
+\section{Choosing the closest face size}\label{nearest}
+We now enlarge the window of Theorem~\ref{sharp}. Keep $R,B,r,b$
+as there, and assume $\limsup\tau_b<\tau_*$. Write
+\[
+ i=\min(R,B),\quad j=\max(R,B),\quad D=ij,\quad
+ a=b-j,\quad g=j-i,\quad h=\log_2\frac{N}{1+s}.
+\]
+In the remaining sections $h$ denotes this scale and $s=|m-N|$.
+A competing size is the size $N'\ne N$ of any feasible face with
+the same sum of free counts as $N$. We impose the following separation
+for some fixed $\epsilon>0$.
+\begin{equation}\label{separated}
+ s=o(N),\qquad |m-N'|\ge(1+\epsilon)s
+          \quad\text{for every competing size } N'.
+\end{equation}
+This holds for $s=o(N/b)$, and also up to any fixed fraction
+strictly below half the gap to the next face size in the direction
+of the change, provided $s=o(N)$.
+
+\begin{lemma}\label{chooseface}
+Under \eqref{separated} every optimizer differs from a face of
+free counts $\{i,j\}$ by $O(s)$ words.
+\end{lemma}
+\begin{proof}
+The argument through \eqref{local} and the estimate $em=O(s)$
+in the proof of Theorem~\ref{sharp} use only $s=o(N)$. It remains
+to identify the face size $N'$. If it differs from $N$ along a
+subsequence, then $N/b=O(s)$ by the step ratio. Hence
+$h\to\infty$ and $h=O(\log b)$. The lexicographic edits used
+in the comparison have average degree at least
+$D-(1+o(1))bh$. Indeed the edit slice has degree $D+O(b)$,
+size comparable to $N$ and both counts asymptotic to $b$.
+For its larger count $w$ the derivative of $N_w$ between the
+effective rank of $s$ and the smaller count is $\log2+o(1)$.
+Apply the lexicographic estimate in Lemma~\ref{trim}. Counting
+the edited edges gives
+\[
+ D-d(\F)\le (1+o(1))bh\,s/m .
+\]
+On the other hand $em\ge|m-N'|\ge(1+\epsilon)s$.
+By \eqref{ratio}, $R'B'=D+O(bs/m)$. As $em\asymp s$ and
+$Y_b(m)=D/b+O(1)$, we have
+$Y_b(em)=D/b-(1+o(1))h$. Thus \eqref{local} gives
+$D-d(\F)\ge(1+o(1))bhe$, a contradiction.
+\end{proof}
+
+\section{How far can one delete and retain containment?}\label{deletions}
+On the deletion side the logarithmic restriction in
+Theorem~\ref{sharp} can be sharpened. There is also an obstruction.
+Inside the original face, the most efficient way of deleting nearly
+a whole smaller face may require putting a few words back. A family
+in the ambient slice can put these words elsewhere and give them
+more edges.
+
+With the notation of Section~\ref{nearest}, define
+\[
+ \Phi(v)=v-\frac{\log(1+v)}{\log(1+1/v)}\quad(0<v\le1),\qquad
+ \Phi(0)=0,\qquad \Phi_*=\max_{0\le v\le1}\Phi(v).
+\]
+The function is continuous, vanishes at the endpoints and is
+positive at $1/2$, so $0<\Phi_*<1$. Put
+\[
+ B(h)=a+\min\{h,(g+h)/2\}.
+\]
+
+\begin{theorem}\label{deletion}
+Assume the hypotheses of Theorem~\ref{sharp} with
+$\limsup\tau_b<\tau_*$. For $m=N-s$ satisfying \eqref{separated}, if
+\begin{equation}\label{deltest}
+ \liminf\frac{2h}{1+B(h)}>\Phi_* ,
+\end{equation}
+then every maximizer is eventually contained in a face with free
+counts $\{i,j\}$. In particular $j=b$ allows the whole stated range
+of $s$.
+
+Conversely, suppose $a\to\infty$ and $d$ is a positive integer
+sequence with $d-\log_2 b\to\infty$, $d/a$ bounded away from zero and
+\[
+ \limsup\frac{2d}{1+B(d)}<\Phi_* .
+\]
+Then there exist sizes with $s=o(N/b)$ and $h=d+O(1)$ for which
+no maximizer is contained in any such face.
+\end{theorem}
+
+This is sharp as a guarantee for all sizes away from equality.
+The converse constructs exceptional sizes. It does not assert failure
+at every size on the other side. For $g=0$ and $a/\log b\to\infty$ the
+critical ratio $h/a$ is $\Phi_* /(2-\Phi_*/2)$.
+For example $d=\lfloor 3a/50\rfloor$ lies below it, since
+$\Phi(1/2)=1/2-\log(3/2)/\log3>3/25$.
+
+\subsection{The cost of a change of ambient count}
+Write $Q_u(t)=uY_u(t)$. Suppose $u\le b$, $u/b\to1$,
+$1\le t\le M_u(u)$ and $Y_b(t)/b\to v\in[0,1]$. Then
+\begin{equation}\label{derivative}
+ Q_b(t)-Q_u(t)=b(b-u)(\Phi(v)+o(1)).
+\end{equation}
+Indeed, for $u\le w<b$ write $y=Y_w(t)$, $y'=Y_{w+1}(t)$.
+The product formula gives
+\[
+ (y-y')N_w'(\xi)=\log(1+y'/(w+1))
+\]
+for some $\xi$ between $y'$ and $y$. Thus $y-y'=O(1)$ and
+$y/b,y'/b\to v$ uniformly. For $v>0$ the derivative tends to
+$\log(1+1/v)$, while at $v=0$ the right side tends to zero and
+the derivative is bounded below. Sum the differences
+$Q_{w+1}(t)-Q_w(t)=y'-w(y-y')$ to obtain \eqref{derivative}.
+
+\subsection{Proof of containment}
+By Lemma~\ref{chooseface} an
+optimizer is within $O(s)$ words of a face $C$ of the indicated
+counts. Suppose, to the contrary, that $E=\F\setminus C$ has size
+$t>0$. The hole set $H=C\setminus\F$ has size $L=s+t=O(s)$.
+Passing to subsequences, take $Y_b(t)/b\to v$. For every $t$-set
+$Z\subset H$, deleting $E$ and filling $Z$ gives by optimality
+\begin{equation}\label{testloss}
+ 2D\le 2L_H(Z)/t+Q_b(t)+2n .
+\end{equation}
+
+Set $U=Q_j(L)$ and $\Delta=(D-U)/j=i-Y_j(L)$. Apply
+Lemma~\ref{trim} entirely within $C$, using $j$ in place of its
+ambient parameter $b$. With \eqref{testloss} this gives
+\begin{equation}\label{firstloss}
+ 2j\Delta\le Q_b(t)-Q_j(t)+j\Delta\, Q_j(t)/D+O(b).
+\end{equation}
+Here $Q_j(t)\le D$, so \eqref{derivative} gives $\Delta=O(1+a)$.
+Consequently $\Delta=o(b)$, and the derivative of $N_j$ throughout
+$[i-\Delta,i]$ is $\log2+o(1)$. Since $\log_2(N/L)=h+O(1)$
+and $h\to\infty$, we have $\Delta\sim h$. Condition \eqref{deltest}
+now gives $a\to\infty$ and $h\asymp a$. Dividing \eqref{firstloss}
+by $b$ gives
+\[
+ (2-v+o(1))h\le a(\Phi(v)+o(1))+O(1).
+\]
+In particular $0<v<1$ and $t/L$ is exponentially small, by the
+derivative lower bound between the two effective ranks in $C$.
+
+We now use the structure of the holes. Replacing $H$ by an optimal
+$L$-set in $C$ changes the number of edges from $E$ to $C\setminus H$
+by at most $nt$. By optimality the internal edge deficit of $H$
+in $C$ is at most $nt=o(bL)$. Apply Theorem~\ref{lexstructure} in
+$C$ to $H$. Its effective rank divided by $j$ tends to one and
+$i-\lceil Y_j(L)\rceil\to\infty$, so after passing to subsequences
+the hypotheses hold. We obtain a face $A$ in $C$ of size $O(L)$
+containing all but $o(L)$ holes. Write $I\le J$ for its free counts
+and $P=IJ$. By that theorem and \eqref{transport} in $C$,
+\[
+ I+J=i+j-\Delta+O(1),\qquad P=U+O(b).
+\]
+As $I\le i$, we have both $J\ge j-\Delta-O(1)$ and
+$J\ge(i+j-\Delta)/2-O(1)$. Thus
+\begin{equation}\label{secondcount}
+ b-J\le B(h)+o(h).
+\end{equation}
+
+To sharpen \eqref{firstloss}, select $Z$ in $H\cap A$ by the
+permutation argument of Lemma~\ref{trim} in $A$, using degree bound
+$P$ there. Count also the edges lost to $H\setminus A$ in the
+averaging argument. At a step of sampling density $p$ their expected
+loss is at most $pn|H\setminus A|$, since an exterior word has at
+most $n$ neighbors in the face. The expected number selected is
+$p(L-o(L))$ throughout, since $t=o(L)$. Taking the ratio for the
+combined loss at each step and summing as in the lemma yields
+\[
+ 2L_H(Z)/t\le 2P-Q_J(t)+O(b).
+\]
+In particular the exterior edges cost only $o(b)$ per vertex.
+Now \eqref{testloss}, \eqref{derivative} and \eqref{secondcount}
+give
+\[
+ 2h+o(h)\le (b-J)\Phi(v)+o(h)\le B(h)\Phi_*+o(h),
+\]
+contradicting \eqref{deltest}.
+
+\subsection{Construction below the guarantee}
+The strict reverse inequality and $\Phi_*<1$ imply $d<a$
+eventually. In $C$ choose a subface $A$ with free counts
+\[
+ J=\max\{j-d,\lceil(i+j-d)/2\rceil\},\qquad I=i+j-d-J .
+\]
+Thus $I\le i$, $J\le j$, and $b-J=B(d)+O(1)$.
+Write $U_0=\binom{I+J}I$, $P=IJ$. We have
+\[
+ D-P=bd+O(b),\qquad \log_2(N/U_0)=d+O(1).
+\]
+Indeed $a(a+g)=O(b)$ by hypothesis. Each of the $d$ prescriptions
+has conditional probability $1/2+O((g+d)/b)$, and the degree
+identity follows by expanding the product. Also
+$(j-I)(j-J)\le (g+d)d\le(g+a)a$. Thus the threshold hypothesis
+holds strictly within $C$ as well, with $j$ replacing $b$.
+
+Choose $v$ attaining $\Phi_*$, $k=\lfloor vb\rfloor$,
+$t=M_b(k)$, $s=U_0-t$. Then $t/U_0$ is exponentially small,
+$s=o(N/b)$ by the growth assumption on $d$, and $h=d+O(1)$.
+Apply Theorem~\ref{sharp} in $C$ at size $U_0-t$. It places an
+optimal hole family inside a face of counts $\{I,J\}$.
+Consequently the best family of size $N-s$ contained in $C$
+has at most
+\[
+ e(C)-D(U_0-t)+PU_0/2-Pt+t Q_J(t)/2
+\]
+edges, using the binomial bound for the $t$ missing holes.
+This bound applies to every orientation and relabeling of $C$.
+
+Instead keep $C\setminus A$ and add a disjoint full star of
+size $t$ in the original slice. Fix among its $r-k$ prescribed
+ones a position prescribed zero in $C$, possible since $a>0$
+and $r/b\to1$. Even ignoring all new crossing edges, twice the
+advantage per added word is at least
+\[
+ Q_b(t)-Q_J(t)-2(D-P)
+ =b\{B(d)\Phi_*-2d+o(d)\}>0 .
+\]
+This proves the converse.
+
+\section{Additions up to the change of closest size}
+\begin{theorem}\label{additions}
+Under the hypotheses of Section~\ref{nearest}, for $m=N+s$
+satisfying \eqref{separated} every optimizer eventually contains
+a face with free counts $\{i,j\}$.
+\end{theorem}
+
+We first give a selection bound for removing a positive fraction.
+Order a family $X$ of $L$ words lexicographically in the ambient
+slice, and choose a uniform cyclic interval $Z$ of $t$ words.
+Then
+\begin{equation}\label{cyclic}
+ \E[2L_X(Z)/t]\le d(X)+2bL/t .
+\end{equation}
+Indeed, the sum of the degrees on $Z$ counts its internal edges
+twice. To obtain twice the loss, add the cut between $Z$ and
+$X\setminus Z$. Charge each edge to the first bit on which it
+differs. At a prefix with child sizes $u,v$ there are at most
+$b\min(u,v)$ such edges. Their endpoints are separated by the
+random interval with probability at most $2(u+v)/L$ because the
+prefix is consecutive. Now $(u+v)\min(u,v)\le2uv$ and
+$\sum uv=\binom L2$, proving \eqref{cyclic}.
+
+\begin{proof}[Proof of Theorem~\ref{additions}]
+By Lemma~\ref{chooseface}, choose a face $C$ of the stated counts
+with $H=C\setminus\F$, $E=\F\setminus C$ both of size $O(s)$.
+Suppose $|H|=t>0$, $|E|=L=s+t$. Removing any $t$-set $Z$ of
+$E$ and filling $H$ gives
+\begin{equation}\label{plustest}
+ 2D\le 2L_E(Z)/t+Q_j(t)+2n.
+\end{equation}
+We can assume $h\le(1+o(1))p_0$ where $p_0=r+b-i-j\le2a+g$.
+Otherwise the margin argument \eqref{margin}--\eqref{improve}
+applies along a subsequence and contradicts \eqref{plustest}
+using even $Q_b(t)$ in place of $Q_j(t)$. In particular $h=o(b)$.
+We have $Q_b(L)=D-(1+o(1))bh$, by the derivative estimate and
+$Y_b(N)=D/b+O(1)$. Since $Q_j(t)\le D$, \eqref{cyclic} implies
+$t=o(L)$.
+
+\paragraph{One violated prescription.}
+For each of the $p_0$ prescribed bits let $C_l$ be the face
+violating just that prescription. It has degree $P_l=D+O(b)$,
+larger count $w_l=j+O(1)$ and size asymptotic to $N$. Put
+$E_l=E\cap C_l$. We claim that some $E_l$ has size at least
+$cL$ for a constant $c>0$.
+
+First we compare the costs at the two ambient counts. Uniformly
+over these faces,
+\begin{equation}\label{nearby}
+ Q_b(L)-Q_{w_l}(L)\le (1.1+o(1))b .
+\end{equation}
+Here a first-order estimate at $v=1$ matters. In the proof of
+\eqref{derivative}, at a step from $w$ to $w+1$ put
+$x=Y_w(L)/w$. The step difference in $Q$ is
+$w\Phi(x)+O(1)$ uniformly, since $x\to1$ and the derivative sum
+differs from $\log(1+1/x)$ by $O(1/b)$. Also
+$Y_w(L)\ge Y_b(L)$, so
+\[
+ 1-x\le 1-Y_b(L)/b
+ \le (2a+g+(1+o(1))h+O(1))/b .
+\]
+As $\Phi(1)=0$ and $-\Phi'(1)=1/\log2-1<0.45$, summation gives
+an upper bound $0.45(a+1)(2a+g+(1+o(1))h+O(1))+O(a+1)$.
+Use $h\le(1+o(1))(2a+g)$ and
+$a(a+g)/b=\tau_b<0.56$ eventually. The bound is at most
+$(0.45\cdot4\cdot0.56+o(1))b$, proving \eqref{nearby}.
+
+In any $C_l$, Theorem~\ref{main} provides an $L$-set of average
+degree at least $Q_{w_l}(L)-(2/3+o(1))b$. Indeed the effective
+rank divided by $w_l$ tends to one, its distance from the smaller
+count diverges, and $G_A\le f\le2/3$ for every limiting parameter.
+Each word sees $(1+o(1))b$ words of $C$, and the $t$ holes
+remove at most $bt=o(bL)$ of these edges. Compare with replacing
+the whole of $E$ by this set. We have $d(E)\le Q_b(L)$, and
+outside $\bigcup_l C_l$ each exterior word sees at most one word
+of $C$. Since $1.1+2/3<2$, optimality forces
+$\sum_l |E_l|\ge c_1 L$ for some $c_1>0$. Also
+$d(E)\ge Q_b(L)-O(b)$.
+
+Partition $E$ into the $E_l$ and the remaining words. Different
+$C_l$ have at most a matching between them. A word with two or more
+violations has $O(b)$ neighbors in their union, since a move must
+correct one of at most three violations, and four or more cannot
+reach the union. Hence the partition cuts $O(bL)$ edges. For the
+part fractions $u$ the binomial bound in the original slice and
+the secant estimate after \eqref{mass} give
+\[
+ c_2 b\sum_u u\log(1/u)\le Q_b(L)-d(E)+O(b)=O(b).
+\]
+If all the $E_l$ had size $o(L)$ uniformly, their positive total
+fraction would contradict this bound. This proves the claim.
+
+\paragraph{Removal in a single face.}
+Choose the indicated $E_l$ and put $w=w_l$, $P=P_l$, $U=Q_w(L)$.
+Here $L<|C_l|$ eventually, $U\le P$, and $P-U=(1+o(1))bh$.
+Apply the proof of Lemma~\ref{trim} in $C_l$ with parameter $w$,
+removing $t$ words from $E_l$. Account simultaneously for edges
+to $E\setminus E_l$ exactly as in the selection from $H\cap A$
+in the deletion proof. There are $O(bL)$ such edges and at least
+$cL-t$ available words throughout, giving extra cost $O(b)$ per
+word. Some $Z$ therefore satisfies
+\[
+ 2L_E(Z)/t\le 2U-(U/P)Q_w(t)+O(b).
+\]
+Since $|w-j|\le1$, we have $Q_j(t)=Q_w(t)+O(b)$ by the one-step
+comparison. Adding $Q_j(t)$ gives at most
+$2U+(P-U)+O(b)=2D-(1+o(1))bh$, contradicting \eqref{plustest}.
+\end{proof}
+
+\subsection{The switch between two prescriptions}
+Take $r=b$, $N=\binom{2b-2}{b}$, $N'=\binom{2b-2}{b-1}$, and
+$W=N'-N=N/(b-1)$. Write
+\[
+ m=N+s=N'-t,\qquad s+t=W .
+\]
+Let $A_s$ denote the largest induced edge count at size $m$ among
+families containing a face of size $N$ with two equal prescriptions.
+Let $B_t$ be the corresponding maximum for families contained in a
+face of size $N'$ with one prescription of each type.
+
+\begin{corollary}\label{switch}
+If $s/W\to c\in(0,1)$, eventually every optimizer is of one of
+these two types. For $c<1/2$ only the first type occurs, and for
+$c>1/2$ only the second. For $c=1/2$,
+\begin{equation}\label{switchscale}
+ \frac{2(A_s-B_t)}{bW}=
+ \frac{t-s}{W}\log_2 b+o(1).
+\end{equation}
+Thus the location is determined up to $o(W/\log b)$.
+At an integral midpoint at least one optimizer has the first type.
+\end{corollary}
+\begin{proof}
+Away from $1/2$, apply Theorem~\ref{additions} at $N$ or
+Theorem~\ref{deletion} at $N'$ where $a=1$. The two types
+are disjoint since two different faces prescribing two positions
+with both free counts positive cannot contain each other.
+When $c=1/2$ the argument through $em=O(s)$ still places an
+optimizer within $O(W)$ words of a face of the same codimension.
+Its size is $N$ or $N'$. As $s,t\asymp W$ and $p_0=2$, the
+margin and exchange argument \eqref{margin}--\eqref{improve}
+applies at either face, giving the asserted alternatives.
+
+Put $P=(b-1)^2$, and write $E(u)$ for the maximum at size $u$
+in the mixed face, a copy of $J(2b-2,b-1)$. By regularity and
+by placing all additions in one singleton class,
+\[
+ 2B_t=N'P-2Pt+2E(t),\qquad
+ 2A_s\ge N(P-1)+2(b-1)s+2E(s).
+\]
+Subtracting, the right sides differ by
+$(b-1)(b-2)(t-s)+2(E(s)-E(t))$. This proves the integral
+midpoint claim. In fact one may copy any set of holes into the
+singleton class with its exact edge count.
+
+For the matching upper estimate, every exterior word sees at most
+$b-1$ words of the smaller face. Thus an upper bound replaces
+$E(s)$ above by the unrestricted maximum at size $s$ in $J(2b,b)$.
+For $u=s,t$ at $c=1/2$, set $\ell=\log_2(2b)$. We claim
+\[
+ 2E(u)/u=P-(b-1)(\ell+f(\ell))+o(b).
+\]
+Indeed $\log_2(N'/u)=\ell+o(1)$ and the effective rank in the
+mixed face is $b-1-\ell+o(1)$ by the derivative estimate with
+error $O((\log b)^2/b)$ over this range. The phase allowance
+tends to zero. Apply Theorem~\ref{main} and periodicity, passing
+to subsequences for the fractional argument. In the full graph
+the same expression holds up to $o(b)$, since the total slice
+size divided by $N'$ is $4-2/b$, increasing the log inverse
+density by $2+o(1)$ and changing $P$ to $b^2$. The increase
+in degree cancels the two extra units of logarithmic cost to
+within $o(b)$. Substitution gives \eqref{switchscale} since
+$t-s=o(W)$ and $f$ is bounded.
+\end{proof}
+
+\section{Checks and scope}
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/changeover.py}{\texttt{changeover.py}} checks \eqref{cyclic} at
+$1952$ choices of family and size by summing $30\,278$ cyclic
+intervals. It directly compares the two placements in
+Corollary~\ref{switch} at $69$ sizes, including three integral
+midpoints.
+
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/deletion_window.py}{\texttt{deletion\_window.py}} checks the final comparison
+of Section~\ref{deletions} at eight parameter choices with
+$b=4a^2$, $50\le a\le200$, $g\in\{0,a\}$, $d=3a/50$ and $k=b/2$.
+It rounds $Y_J(t)$ up using a bracket checked with integer
+binomial coefficients. All eight lower bounds for the advantage
+are positive. These tests concern the arithmetic only. They give
+no finite cutoff for the asymptotic nesting theorem.
+
+The script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_stars.py}{\texttt{between\_stars.py}} enumerates all $12\,392$ nonempty
+shifted families for $4\le n\le8$ and $2\le r\le n/2$.
+It tests the revelation inequalities with $556\,975$ nonempty children
+and counts $121\,726$ possible prefix cuts. The tests of entropy use
+floating point arithmetic. On the dyadic grid of denominator $1024$,
+the strengthened triangle inequality for $T$ holds in $523\,776$
+ordered positive pairs with sum at most one, with $8\,706$ equalities.
+The binomial transport product and degree identity hold in $5\,983$
+small cases. These are diagnostics. The numerical interval for the
+threshold uses rational arithmetic as specified above.
+
+The independent script \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/between_audit.py}{\texttt{between\_audit.py}} checks
+\eqref{lefttent} at $528\,896$ dyadic choices of endpoint, scale
+and displacement, counting all the ones in the selected prefix.
+It also tests the permutation argument in Lemma~\ref{trim}
+on $576$ seeded families and target sizes through dimension six.
+There are $872$ successive intersections. The two expected values
+are checked after clearing denominators by summing $348\,864$
+permutation terms. Each selected intersection satisfies the ratio
+inequality, and the final total loss is checked directly.
+
+Lean 4.34.1 checks eleven declarations in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/BetweenStars.lean}{\texttt{BetweenStars.lean}}
+and nine in \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/lean/FaceSelection.lean}{\texttt{FaceSelection.lean}}. These include a dyadic
+version of the strengthened triangle inequality, a bound on the
+height of the tents, the $48$ integer sign comparisons and the
+endpoint inequalities. For the integer calculation each of the
+$24$ terms is rounded down in units of $10^{-23}$ and the tail
+costs less than one unit. The second module checks finite selection
+by averaging, the hit probability identity, two inequalities
+in the nesting proof, the prefix calculation, and the score
+identities for deletions and switching. The passage to real arguments, the series
+remainder justification and the applications to families are
+written mathematics.
+
+The limiting statements and combinatorial arguments
+are written proofs. There is no formal verification of the new theorems.
+The fixed-bias product optimization for general bias, the finite
+selection rule within the critical window, and exact classification
+between the sizes covered by the nesting theorem remain open here.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-between-stars/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/Between-Consecutive-Full-Stars.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-between-stars/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Filmus} Y. Filmus, \emph{An orthogonal basis for functions
+over a slice of the Boolean hypercube},
+\href{https://arxiv.org/abs/1406.0142}{arXiv:1406.0142}.
+\bibitem{EKLfull} D. Ellis, N. Keller and N. Lifshitz, \emph{On the
+structure of subsets of the discrete cube with small edge boundary},
+\href{https://arxiv.org/abs/1612.06680}{arXiv:1612.06680}.
+\bibitem{bin} R. Gounder and S. Schmidt, \emph{A sharp binomial bound
+for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-binomial-bound/releases/tag/v1.0.0}{preprint v1.0.0}.
+\bibitem{slice} R. Gounder and S. Schmidt, \emph{Sharp boundary estimates
+on the slice}, \href{https://github.com/Kohze/sharp-boundaries-johnson-graphs/releases/tag/v1.0.0}{preprint v1.0.0}.
+\bibitem{all} R. Gounder and S. Schmidt, \emph{The Kleitman--West problem
+at all ranks and sizes}, \href{https://github.com/Kohze/kleitman-west-all-ranks/releases/tag/v1.0.0}{preprint v1.0.0}.
+\bibitem{stab} R. Gounder and S. Schmidt, \emph{Stability and sharp
+deficits for the Kleitman--West problem},
+\href{https://github.com/Kohze/kleitman-west-stability/releases/tag/v1.0.0}{preprint v1.0.0}.
+\bibitem{EKL} D. Ellis, N. Keller and N. Lifshitz, \emph{On a biased
+edge isoperimetric inequality for the discrete cube},
+\href{https://arxiv.org/abs/1702.01675}{arXiv:1702.01675}.
+\end{thebibliography}
+\end{document}

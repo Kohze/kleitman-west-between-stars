@@ -1,0 +1,29 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+1ddf22b5a310545f23f43c1ca8840b0a0cb9dd1967c149a54abb6d9326d4a9f0  BetweenStars.lean
+'BetweenStars.first' does not depend on any axioms
+'BetweenStars.second' depends on axioms: [propext, Quot.sound]
+'BetweenStars.tent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BetweenStars.plateau_floor' depends on axioms: [propext, Quot.sound]
+'BetweenStars.width_pow' does not depend on any axioms
+'BetweenStars.reflect' depends on axioms: [propext, Quot.sound]
+'BetweenStars.strong_triangle' depends on axioms: [propext, Quot.sound]
+'BetweenStars.fast_eq' does not depend on any axioms
+'BetweenStars.remainder_units' does not depend on any axioms
+'BetweenStars.signs' does not depend on any axioms
+'BetweenStars.bracket' does not depend on any axioms
+
+e1de5a66f60ddbe12b42106ad870d0f139df138f1b2a60eae39f6542daf69a07  FaceSelection.lean
+'FaceSelection.prefixCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.splitPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.outsideGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.switchScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FaceSelection.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.FaceSelection
+replaying CubeReview.BetweenStars
+Exit status 0

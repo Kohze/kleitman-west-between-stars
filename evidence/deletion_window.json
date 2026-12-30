@@ -1,0 +1,98 @@
+[
+  {
+    "b": 10000,
+    "i": 9950,
+    "j": 9950,
+    "I": 9948,
+    "J": 9949,
+    "k": 5000,
+    "next_rank": 5019,
+    "d": 3,
+    "twice_gain_per_vertex_lower_bound": 6273,
+    "log_ratio_floor": 2
+  },
+  {
+    "b": 10000,
+    "i": 9900,
+    "j": 9950,
+    "I": 9900,
+    "J": 9947,
+    "k": 5000,
+    "next_rank": 5020,
+    "d": 3,
+    "twice_gain_per_vertex_lower_bound": 6660,
+    "log_ratio_floor": 2
+  },
+  {
+    "b": 40000,
+    "i": 39900,
+    "j": 39900,
+    "I": 39897,
+    "J": 39897,
+    "k": 20000,
+    "next_rank": 20039,
+    "d": 6,
+    "twice_gain_per_vertex_lower_bound": 25235,
+    "log_ratio_floor": 5
+  },
+  {
+    "b": 40000,
+    "i": 39800,
+    "j": 39900,
+    "I": 39800,
+    "J": 39894,
+    "k": 20000,
+    "next_rank": 20040,
+    "d": 6,
+    "twice_gain_per_vertex_lower_bound": 46640,
+    "log_ratio_floor": 5
+  },
+  {
+    "b": 90000,
+    "i": 89850,
+    "j": 89850,
+    "I": 89845,
+    "J": 89846,
+    "k": 45000,
+    "next_rank": 45057,
+    "d": 9,
+    "twice_gain_per_vertex_lower_bound": 191518,
+    "log_ratio_floor": 8
+  },
+  {
+    "b": 90000,
+    "i": 89700,
+    "j": 89850,
+    "I": 89700,
+    "J": 89841,
+    "k": 45000,
+    "next_rank": 45059,
+    "d": 9,
+    "twice_gain_per_vertex_lower_bound": 239781,
+    "log_ratio_floor": 8
+  },
+  {
+    "b": 160000,
+    "i": 159800,
+    "j": 159800,
+    "I": 159794,
+    "J": 159794,
+    "k": 80000,
+    "next_rank": 80077,
+    "d": 12,
+    "twice_gain_per_vertex_lower_bound": 340734,
+    "log_ratio_floor": 11
+  },
+  {
+    "b": 160000,
+    "i": 159600,
+    "j": 159800,
+    "I": 159600,
+    "J": 159788,
+    "k": 80000,
+    "next_rank": 80079,
+    "d": 12,
+    "twice_gain_per_vertex_lower_bound": 506348,
+    "log_ratio_floor": 11
+  }
+]
